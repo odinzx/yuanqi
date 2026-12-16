@@ -9,6 +9,7 @@ export function run(films, slides, offer) {
     board = get('.theater-inside'),
     v = get('#cinema'),
     page = get('#folioStill'),
+    cue = get('#cueStill'),
     gate = get('#gate'),
     hint = get('#soundHint'),
     caption = get('#stillSub'),
@@ -212,6 +213,20 @@ export function run(films, slides, offer) {
     }
     if (key?.tuning) get('#gate-' + key.tuning)?.focus({ preventScroll: true })
   }
+  // A pause often lands inside a dissolve. Use the cue's printed frame while
+  // the question is open, also when a direct chapter jump is still seeking.
+  function freeze(when) {
+    const n = slice(when)
+    const image = slides[id][n]
+    cue.hidden = true
+    if (!image) return
+    cue.onload = () => {
+      if (active() && !isPage && showing >= 0 && cue.getAttribute('src') === image) cue.hidden = false
+    }
+    cue.alt = film.subs[n][2]
+    cue.src = image
+    if (cue.complete && cue.naturalWidth) cue.hidden = false
+  }
   function pauseAt(i) {
     if (!active()) return
     const item = cuts[i]
@@ -225,6 +240,7 @@ export function run(films, slides, offer) {
     hint.textContent = ''
     if (isPage) showPage(slice(item.when))
     else {
+      freeze(item.when)
       if (Math.abs(v.currentTime - item.when) > 0.035)
         try {
           v.currentTime = item.when
@@ -252,6 +268,10 @@ export function run(films, slides, offer) {
     if (tall()) gate.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   function closeSheet() {
+    cue.onload = null
+    cue.hidden = true
+    cue.removeAttribute('src')
+    cue.alt = ''
     gate.hidden = true
     showing = -1
     v.inert = false
@@ -327,6 +347,13 @@ export function run(films, slides, offer) {
     v.removeAttribute('src')
     v.load()
     v.poster = slides[id][0]
+    if (!pages && location.protocol !== 'file:') {
+      for (const { when } of cuts) {
+        const still = new Image()
+        still.fetchPriority = 'low'
+        still.src = slides[id][slice(when)]
+      }
+    }
     dialog.dataset.movie = id
     // Reusing an already loaded HTMLTrackElement can retain the last reel's cues.
     const track = document.createElement('track')

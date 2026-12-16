@@ -11,15 +11,13 @@ const b = await boot(),
   { p, requests, errors } = await setup(b)
 const snapshots = []
 const stamp = () =>
-  p
-    .locator('video')
-    .evaluate((v) => ({
-      elapsed: v.currentTime,
-      frames: v.getVideoPlaybackQuality().totalVideoFrames,
-      skips: v.getVideoPlaybackQuality().droppedVideoFrames,
-      rate: v.playbackRate,
-      paused: v.paused
-    }))
+  p.locator('video').evaluate((v) => ({
+    elapsed: v.currentTime,
+    frames: v.getVideoPlaybackQuality().totalVideoFrames,
+    skips: v.getVideoPlaybackQuality().droppedVideoFrames,
+    rate: v.playbackRate,
+    paused: v.paused
+  }))
 try {
   for (let id = 0; id < 2; id++) {
     await p.goto(pathToFileURL(original).href + (id ? '#second' : '#top'))
@@ -37,12 +35,20 @@ try {
       assert.equal(await p.locator('#stop-name').textContent(), cue.heading)
       assert(shot.paused && Math.abs(shot.elapsed - cue.when) < 0.1)
       assert.equal(shot.rate, 1)
+      const artwork = p.locator('#cueStill')
+      await artwork.waitFor({ state: 'visible' })
+      const size = await artwork.evaluate(async (image) => {
+        await image.decode()
+        return image.naturalWidth
+      })
+      assert(size > 950)
       t = cue.when
       snapshots.push({ id, cue: cue.heading, ...shot })
       console.log(id, t, shot.frames, cue.heading)
       const op = p.locator('#gate button.vote')
       if (await op.count()) await op.first().click()
       await p.locator('#roll').click()
+      assert(await artwork.isHidden())
       await p.locator('#gate').waitFor({ state: 'hidden' })
     }
     await p.locator('#invite').waitFor({ state: 'visible', timeout: 75000 })

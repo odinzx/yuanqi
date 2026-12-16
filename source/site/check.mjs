@@ -167,6 +167,28 @@ try {
   await tap('[data-select="1"]')
   await q('.backdrop:last-child img').evaluate((i) => i.decode())
   await tap('[data-select="0"]')
+  const verifyCue = async (i) => {
+    await tap('[data-where="' + i + '"]')
+    await q('#gate').waitFor()
+    const still = (await q('#cinema').isVisible()) ? '#cueStill' : '#stillPhoto'
+    const [width] = await image(still)
+    assert(width > 950)
+    assert.equal(await q('[data-where="' + i + '"]').getAttribute('aria-pressed'), 'true')
+    return q(still).getAttribute('src')
+  }
+  const checkReel = async () => {
+    const shown = new Set()
+    for (const n of [0, 1, 2, 3]) {
+      shown.add(await verifyCue(n))
+      await tap('#roll')
+      assert(await q('#cueStill').isHidden())
+    }
+    assert.equal(shown.size, 4)
+    log('Four distinct cue frames and resumes verified.')
+  }
+  await q('video').evaluate((v) => {
+    v.muted = true
+  })
   await tap('[data-view="0"]')
   await q('#theater[open]').waitFor()
   if (engine === 'chrome') {
@@ -179,7 +201,10 @@ try {
   await tap('[data-attr="sig"][data-vote="1"]')
   await tap('[data-attr="night"][data-vote="4"]')
   assert((await q('.quote-lines').innerText()).includes('实际响 12 间'))
+  if (await q('#cinema').isVisible()) assert((await image('#cueStill'))[0] > 950)
   await shot('decision')
+  await tap('#roll')
+  await checkReel()
   await tap('#leave')
   await tap('[data-select="1"]')
   await tap('[data-view="1"]')
@@ -188,6 +213,7 @@ try {
     assert((await q('#cinema').evaluate((v) => v.currentSrc)).endsWith('/files/letters.mp4'))
     log('Second film is playing.')
   }
+  await checkReel()
   await tap('#asText')
   await image('#stillPhoto')
   await tap('#leave')
