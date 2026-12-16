@@ -1,0 +1,21 @@
+<svg class="sizer" width="1" height="1" aria-hidden="true"><path id="measure-ink"/></svg>
+<dialog id="type-studio" aria-labelledby="type-title">
+<header class="bench-top"><h2 id="type-title">字样台</h2><span>装帧手记　/　03</span><button id="exit-type" autofocus>收起 <i aria-hidden="true">×</i></button></header>
+<div id="face-ready" hidden>
+<div class="type-actions"><form id="set-type"><label for="personal-title">换一行字</label><input type="text" id="personal-title" value="缘起经济学" autocomplete="off" maxlength="24" placeholder="一至十个汉字"><button>排入</button></form>
+<div class="bench-modes"><button type="button" id="tb-switch">看原始字框</button><button type="button" id="invert">倒看</button><button type="button" id="thumbnail">缩小看</button><button type="button" id="measure">隐去标线</button></div></div>
+<div class="photo-type">
+<svg id="hero-type" role="img" fill="currentColor" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="type-foot"><span id="type-details"></span><span>1000 单位 / em</span></div>
+</div>
+<div class="type-keys"><div id="type-tabs" role="group" aria-label="选一个字"></div>
+<div class="type-pigments" role="group" aria-label="字色"><button data-ink="#143136" aria-label="墨青"></button><button data-ink="#b4381f" aria-label="朱砂"></button><button data-ink="#fffaed" aria-label="纸白"></button></div></div>
+<div class="type-heading"><strong id="glyph-active"></strong><button id="tb-undo">撤回</button><button id="tb-reset">恢复这行初样</button></div>
+<fieldset id="type-strips" aria-label="调整所选字"></fieldset>
+</div>
+<p id="status-type" role="status"></p>
+<div id="studio-actions" hidden>
+<footer class="bench-out"><span>保存调样</span><button id="read-type">读入</button><input type="file" id="type-data" accept=".json,application/json" hidden>
+<button data-send="json">存 JSON</button><b></b><button data-send="png">透明 PNG</button><button data-send="svg">导出 SVG　↗</button></footer>
+<div class="fineprint">字体为 Noto Serif SC。左侧墨距由前一字最右端量起，第一字无需设置。上缘数值越大，字越靠下。文字只在当前窗口处理，离开前请保存调样。</div>
+</div></dialog>

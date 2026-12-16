@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><title>缘起经济学 · 双面共读纸</title>
+</head><body>
+<article class="sheet front">
+<header><div class="brand"><i class="logotype"></i>缘起经济学<span>双面共读纸</span></div><div class="folio"><span>先预测</span><b>01</b> / 02</div></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">两人一组　·　18 分钟</div><h1>再来一单，<br>会更省时吗？</h1><p>各自写下判断，再和同伴交换。先别翻面。</p></div>
+ <img id="silk" alt="交织成环的因、缘与果">
+</section>
+<section>
+ <h2><span>01</span>下一位客户会看到什么？<small>第 1、2 章　/　原稿 12、20 页</small></h2>
+ <p>上次，订单号 <code>00127</code> 被导出成 <code>127</code>。产品组修好了它。这周换了导出组件，同样的错误又出现了。新客户的编号是 <code>00038</code>。假如上次采取了以下两种做法，各会交付什么？</p>
+ <div class="pair">
+  <div><b>只把上次的工单存入档案</b><div class="blank">交付结果</div></div>
+  <div><b>每次发布前都用旧样本回测</b><div class="blank">交付结果</div></div>
+ </div>
+</section>
+<section>
+ <h2><span>02</span>每次多做一步，最后能省下时间吗？<small>封面　/　平行实验</small></h2>
+ <p>两组处理相同的 24 单。A 把字段都转成数字，客户退回后逐单补救。B 在此基础上先请人确认陌生字段。每次补救或人审后，B 花 8 分钟把它写成测试用例，下次遇到就先跑测试。</p>
+ <div class="recipe"><b>每单 1 分钟</b><i></i>退回补救 +9<i></i>事前人审 +3<i></i>建立用例 +8<i></i>复用一次 +1</div>
+ <table class="choices">
+  <colgroup><col style="width:45%"><col style="width:33%"><col></colgroup>
+  <thead><tr><th>业务情境</th><th>我猜 B 比 A</th><th>运行后写下时间差</th></tr></thead>
+  <tbody id="choices"></tbody>
+ </table>
+ <p class="aside">先猜完三行，再打开「平行实验」点「重置」。只切换业务情境，读到第 24 单，记录结果。</p>
+</section>
+<section class="last">
+ <h2><span>03</span>如果更少出错，却更费时呢？<small>与同伴各说一个理由</small></h2>
+ <div class="blank">一次退回，工时以外最让我担心的是</div>
+ <div class="blank">为了避免它，我最多愿意多花</div>
+</section>
+</main>
+<footer><span>檀林《智启未来 · 心驭 AI》　/　读本另编教学情境</span><b>填完预测，翻面核对　→</b></footer>
+</article>
+<article class="sheet back">
+<header><div class="brand"><i class="logotype"></i>缘起经济学<span>双面共读纸</span></div><div class="folio"><span>再核对</span><b>02</b> / 02</div></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">多为新业务　·　24 单</div><h1>少退回 <em>19</em> 单，<br>却多花了 <em>36</em> 分钟。</h1></div>
+ <figure><figcaption>累计工时　/　分钟</figcaption><div id="plot"></div></figure>
+</section>
+<section>
+ <h2><span>04</span>哪一步改变了结果？<small>平行实验　/　核对时间账</small></h2>
+ <p>只存档时，客户收到 <code>38</code>。旧样本进入发布测试后，系统先拦截再修复，客户收到 <code>00038</code>。<br>把同一种做法放进三批不同的业务里，看看节省的返工能不能抵过建立用例的时间。</p>
+ <table class="answers">
+ <thead><tr><th>业务情境</th><th>A 工时</th><th>B 工时</th><th>B 比 A</th><th>退回单数 A → B</th><th>新建 / 复用</th></tr></thead>
+ <tbody id="answers"></tbody>
+ </table>
+ <div class="equation">
+  <div class="equation-side"><b>每条用例的工时平衡点</b><strong>6.11 <small>分钟</small></strong></div>
+  <div class="calculus">
+   <p>第二行，18 个陌生字段各来一次。设每条用例耗时 <i>b</i> 分钟。</p>
+   <div><code>A = 24 + 20 × 9 = 204</code><br><code>B = 24 + 9 + 18 × 3 + 1 + 19b = 88 + 19b</code></div>
+   <p>把滑杆调到 6 分钟，B 省 2 分钟。调到 7 分钟，B 多花 17 分钟。</p>
+  </div>
+ </div>
+</section>
+<section>
+ <h2><span>05</span>省下时间，就能证明客户愿意付费吗？<small>原稿 91、115、120 页</small></h2>
+ <p>在「原稿检索 → 两页之间」选 91 和 115。读到第 120 页时停一下，写出两份不同的证据。</p>
+ <div class="pair">
+  <div><b>哪条记录能证明经验被下一单用到？</b><div class="blank"></div></div>
+  <div><b>哪条记录能证明客户愿意继续买？</b><div class="blank"></div></div>
+ </div>
+</section>
+<section class="last">
+ <h2><span>06</span>让同伴来验收你的一次试点<small>第 8 章　/　自拟试点</small></h2>
+ <div class="blank"><code>0–30 天</code>我想重做的任务和目前的基准</div>
+ <div class="blank"><code>30–60 天</code>下一次谁来调用并核对什么</div>
+ <div class="blank"><code>60–90 天</code>观察到什么，我会暂停或缩小试点</div>
+</section>
+</main>
+<footer><span>工时由教学规则逐单计算，真实业务需重新测量。</span><b>回到读本　/　我的手记</b></footer>
+</article>
+</body></html>

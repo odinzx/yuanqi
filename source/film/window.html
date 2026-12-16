@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<title>缘起经济学 · 第 124 页 · 两封信</title>
+<style>
+@font-face{font-family:Paper;src:url(../assets/font/rail.woff2);font-weight:350 850}
+@font-face{font-family:Num;src:url(../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0e2729;color:#f6ecd6;font-family:Paper,"Songti SC",serif}
+#screen{position:absolute;inset:0 0 100px;overflow:hidden;isolation:isolate;background:#f8f5ec}
+iframe{position:absolute;left:0;top:0;display:block;width:1440px;height:900px;transform-origin:0 0;transform:scale(.889);border:none;will-change:transform}
+#mouse{width:24px;height:24px;position:absolute;inset:-12px;pointer-events:none;display:grid;place-items:center}
+#mouse b{display:block;background:#ca3d18;width:12px;height:12px;border:1.55px solid #fff8e7;border-radius:50%;box-shadow:0 2px 5px #0004}
+#mouse i,#mouse em{position:absolute;width:24px;height:24px;border-radius:50%;border:1px solid #faf6d8ac;box-shadow:0 0 2px #3c231e8f}
+#mouse em{border-color:#f6b582;background:#e9bb780c}
+footer{position:absolute;inset:auto 0 0 0;height:100px;padding:0 42px;display:grid;grid-template-columns:173px minmax(0,1fr) 173px;align-items:center;background:radial-gradient(ellipse 80% 350% at 66% 140%,#203d39,#0e2829)}
+#folio,#right{display:flex;gap:14px;align-items:baseline;white-space:nowrap;color:#c5d2c8;font-size:14px;letter-spacing:.12em}
+#right{justify-content:flex-end;gap:12px}
+#folio:after{content:"";border-right:1px solid #c6d0a837;align-self:center;height:22px;margin:5px 0 0 auto}
+#folio em, #right em{font:italic 500 28px/.9 Num,serif;color:#f0b77d;letter-spacing:.05em}
+#message{font:503 24.75px/1 Paper,"Songti SC",serif;text-align:center;letter-spacing:.064em;white-space:nowrap}
+#message b{font-weight:500;color:#f3b881;font-size:1.06em;letter-spacing:.06em}
+#duration{position:absolute;left:0;top:0;width:100%;height:2px;background:#db9861;transform-origin:left center}
+#right small{font:400 13px "PingFang SC";letter-spacing:.19em;color:#bdd0c2}
+#right:before{content:"";width:4px;height:4px;align-self:center;border-radius:50%;background:#d39c65}
+#shade{pointer-events:none;position:absolute;inset:0;background:#112a2c;opacity:0}
+#airmail{position:absolute;inset:0;z-index:12;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+#airmail img{position:absolute;display:block;width:236px;box-shadow:0 25px 36px #0c151e49,2px 2px 2px #0a182024;opacity:0;transform-origin:47% 42%}
+</style>
+<div id="screen"><iframe title="实操" src="../dist/缘起经济学.html#home"></iframe>
+<div id="airmail"><img src="../dist/两封来信/其一 · 多花144分钟.png"></div>
+<div id="mouse"><b></b><i></i><em></em></div></div>
+<footer><div id="duration"></div><div id="folio"><em>01</em><span>一页之差</span></div><div id="message"></div><div id="right"><small>读者续页</small><em>124</em></div></footer>
+<div id="shade"></div>
+<script>
+const $=s=>document.querySelector(s)
+const clamp=t=>Math.max(0,Math.min(1,t))
+const smooth=v=>{const t=clamp(v);return t*t*(3-2*t)}
+const lerp=(x,y,r)=>x+(y-x)*r
+window.pose=({view,cue,part,t,pointer,air,duration})=>{
+ const [x,y,z]=view
+ const left=640-z*x,top=310-z*y
+ $('iframe').style.transform=`matrix(${z},0,0,${z},${left},${top})`
+ const cursor=$('#mouse')
+ cursor.style.opacity=pointer?pointer[2]:0
+ if(pointer){
+   const [u,v,alpha,phase,mode]=pointer
+   cursor.style.transform=`translate(${left+u*z}px,${top+v*z}px)`
+   const r=clamp(phase/.49)
+   $('#mouse i').style.transform=`scale(${1-.24*Math.sin(Math.PI*r)})`
+   $('#mouse em').style.transform=`scale(${.5+2.8*(1-(1-r)**2)})`
+   $('#mouse em').style.opacity=phase<0?0:1-r
+   $('#mouse b').style.transform=`scale(${mode?.8:1-.4*Math.sin(Math.PI*r)})`
+ }
+ const a=$('#airmail img')
+ if(air!=null){
+  const r=smooth(air/1.58)
+  a.style.opacity=smooth(air/.31)*(1-smooth((air-1.5)/.46))
+  a.style.transform=`translate(${lerp(805,167,r)}px,${lerp(-143,22,r)}px) rotate(${lerp(18,-6,r)}deg) scale(${lerp(.97,.86,r)*(1-.86*smooth((air-1.5)/.46))})`
+ }else a.style.opacity=0
+ $('#folio em').textContent=String(part[0]).padStart(2,'0')
+ $('#folio span').textContent=part[1]
+ $('#right small').textContent=t>=5&&t<79.2?'教学演算':'读者续页'
+ $('#duration').style.transform=`scaleX(${t/duration})`
+ const word=$('#message')
+ word.innerHTML=cue[2].replace(/[0-9]+/g,'<b>$&</b>')
+ const r=smooth((t-cue[0])/.21),leave=smooth((t-cue[1]+.18)/.19)
+ word.style.opacity=r*(1-leave)
+ word.style.transform=`translateY(${(1-r)*6-leave*4}px)`
+ const fit=Math.min(1,850/word.scrollWidth)
+ word.style.transform+=` scale(${fit})`
+ $('#shade').style.opacity=String(t<.5?.21*(1-smooth(t/.45)):smooth((t-duration+.74)/.7))
+ if((t>1&&t<95&&$('#shade').style.opacity!=='0')||(t-cue[0]>.33&&cue[1]-t>.31&&word.style.opacity!=='1'))throw Error('unexpected fade '+ t)
+ return [t,duration,document.documentElement.scrollTop,$('#shade').style.opacity,$('#message').offsetWidth]
+}
+</script>
+</html>

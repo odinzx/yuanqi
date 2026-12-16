@@ -1,0 +1,383 @@
+.field-figure {
+  width: min(100%, 69vh);
+  margin-inline: auto;
+}
+.flower {
+  width: min(100%, 61vh);
+  margin: 0 auto 15px;
+}
+.flower .petal {
+  cursor: pointer;
+  transition: filter 0.32s;
+}
+.flower .petal:hover {
+  filter: brightness(1.4);
+}
+.flower .inked {
+  animation: pulsepetal 0.42s ease-out;
+}
+@keyframes pulsepetal {
+  from {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.blossom .flower-count {
+  fill: var(--ink);
+  font: 600 52px var(--roman);
+}
+.blossom .flower-count tspan {
+  font-size: 28px;
+  fill: var(--red);
+}
+.blossom .flower-name {
+  font: 500 16px var(--serif);
+  fill: var(--red);
+  letter-spacing: 0.12em;
+}
+.flower .artbtn {
+  width: clamp(46px, 4.3vw, 67px);
+  height: clamp(46px, 4.3vw, 67px);
+}
+.flower-tip {
+  display: grid;
+  grid-template-columns: max-content auto;
+  align-items: baseline;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+  min-height: 70px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--gray);
+}
+.flower-tip b {
+  font: 580 18px/1.45 var(--serif);
+  color: var(--red);
+}
+.kit-picker .switcher {
+  gap: 8px;
+}
+.intro .kit-picker .tag {
+  font-size: 14px;
+  padding-inline: 14px;
+}
+.field-links {
+  margin: 32px 0 21px;
+  gap: 27px;
+}
+.reading .kit-picker {
+  margin: 22px 0 14px;
+}
+.trial {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 23px 18px;
+  margin-top: 33px;
+}
+.trial label:nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+.trial label span,
+.trial-timeline > label span {
+  font: 600 18px/1.6 var(--serif);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.draft-foot.flexwrap {
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+.check-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  margin: 28px 0 12px;
+}
+.check-head b {
+  font: 590 23px/1.45 var(--serif);
+}
+.check-head span {
+  font-size: 14px;
+  color: var(--gray);
+}
+.checklist button {
+  display: flex;
+  gap: 16px;
+  text-align: left;
+  align-items: flex-start;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.checklist button i {
+  margin-top: 3px;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  color: var(--gray);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checklist button[aria-pressed='true'] i {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+}
+.checklist b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 520;
+}
+.checklist small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.76;
+  color: var(--gray);
+}
+.checklist button:hover b,
+.checklist button[aria-pressed='true'] b {
+  color: var(--red);
+}
+#eightparts .flexwrap {
+  margin-top: 14px;
+  gap: 26px;
+}
+.trial-timeline .field {
+  margin-top: 20px;
+}
+.trial-timeline > p {
+  color: var(--gray);
+  font-size: 16px;
+  line-height: 1.9;
+}
+.trial-timeline > p.micro {
+  font-size: 14px;
+  margin-top: 13px;
+}
+.trial-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.trial-counts input {
+  font: 17px var(--mono);
+  color: var(--red);
+}
+.trial-counts + #trial-stats {
+  margin: 23px 0 10px;
+}
+.trial-paths {
+  margin-bottom: 32px;
+}
+.question-nav {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  margin: 30px 0;
+}
+.question-nav button {
+  font: 14px var(--mono);
+  flex: auto;
+  min-width: 0;
+  padding-block: 13px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  position: relative;
+}
+.question-nav button.correct::after,
+.question-nav button.incorrect::after {
+  display: block;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translate(-50%);
+}
+.question-nav button.incorrect::after {
+  background: var(--red);
+}
+.question-nav button:hover {
+  border-color: var(--ink);
+}
+.question-nav button[aria-pressed='true'] {
+  color: var(--paper);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.question-body h3 {
+  font-size: clamp(20px, 1.6vw, 25px);
+  line-height: 1.63;
+  margin-top: 12px;
+}
+.question-body .choices button b {
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.question-body .result {
+  border-top: none;
+}
+.ending .qin {
+  font-size: 90px;
+  line-height: 1;
+}
+@media (min-width: 801px) and (max-width: 1290px) {
+  .intro .kit-picker .tag {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .intro .kit-picker .switcher {
+    gap: 6px;
+  }
+  .field-links.flexwrap {
+    gap: 16px;
+  }
+}
+@media (max-height: 780px) and (min-width: 801px) {
+  .flower {
+    width: min(100%, 58vh);
+  }
+  .flower .artbtn {
+    width: 50px;
+    height: 50px;
+    font-size: 15px;
+  }
+  .field-figure .figure-label {
+    margin-bottom: 3px;
+  }
+  .flower-tip {
+    padding-top: 12px;
+    min-height: 62px;
+  }
+}
+@media (max-width: 800px) {
+  .field-figure {
+    width: 100%;
+    max-width: 540px;
+  }
+  .flower {
+    width: 100%;
+  }
+  .flower-tip {
+    gap: 13px;
+    padding-top: 13px;
+  }
+  .flower-tip b {
+    font-size: 16px;
+  }
+  .field-links {
+    margin: 20px 0 13px;
+  }
+  .field-links.flexwrap {
+    gap: 22px;
+  }
+  .trial label span,
+  .trial-timeline > label span {
+    font-size: 17px;
+  }
+  .trial {
+    gap: 18px 12px;
+    grid-template-columns: 1.3fr 1fr;
+    margin-top: 22px;
+  }
+  .trial input,
+  .trial textarea {
+    padding: 11px 13px;
+  }
+  .trial-timeline > p {
+    font-size: 15px;
+  }
+  .trial-counts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trial-counts .field {
+    margin-top: 8px;
+  }
+  .checklist small {
+    font-size: 14px;
+  }
+  .check-head b {
+    font-size: 21px;
+  }
+  .check-head span {
+    font-size: 13px;
+  }
+  .question-nav button {
+    font-size: 12px;
+    padding-block: 11px;
+  }
+  .ch8 .intro h1 {
+    font-size: 7.5vw;
+  }
+}
+@media (max-width: 520px) {
+  .ch8 .kit-picker .switcher {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ch8 .kit-picker .tag {
+    font-size: 13px;
+    padding: 7px 0;
+  }
+  .ch8 .intro > small {
+    font-size: 12px;
+  }
+  .flower .artbtn {
+    font-size: 13px;
+    width: 42px;
+    height: 42px;
+  }
+  .question-nav {
+    gap: 4px;
+  }
+  .trial-timeline .tag {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .blossom .flower-name {
+    font-size: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .field-links.flexwrap {
+    gap: 13px;
+  }
+  .field-links .primary {
+    min-height: 44px;
+    padding: 0 17px;
+    gap: 8px;
+  }
+  .flower .artbtn {
+    width: 39px;
+    height: 39px;
+  }
+  .trial-timeline .switcher {
+    gap: 6px;
+  }
+  .trial-timeline .tag {
+    padding-inline: 9px;
+  }
+  .checklist button {
+    gap: 11px;
+  }
+  .ch8 .kit-picker .tag {
+    font-size: 12px;
+  }
+}

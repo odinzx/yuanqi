@@ -1,0 +1,1677 @@
+.call-view {
+  --cream: #fcf1d9;
+  --glow: #f6c78a;
+  --hint: #bdc9ca;
+  --ink: var(--cream);
+  --tint: var(--glow);
+  --hair: #acc2c735;
+  --cold: #d9e1dd;
+  background:
+    radial-gradient(ellipse at 58% 48%, #19302e42, transparent 68%),
+    linear-gradient(128deg, #101f21 0%, #0b1b22 67%, #0b1c26);
+  color: var(--ink);
+  isolation: isolate;
+  overflow: clip;
+}
+.call-view :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.call-view h1,
+.call-view h2 {
+  font-family: var(--serif);
+  font-weight: 490;
+  letter-spacing: 0.063em;
+  color: var(--cream);
+}
+.call-view a,
+.call-view button {
+  touch-action: manipulation;
+}
+.call-view button,
+.call-view a {
+  text-decoration: none;
+}
+.call-view button:focus-visible,
+.call-view a:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 6px;
+}
+.call-view .leaf-mast,
+.call-view .call-bottom {
+  z-index: 4;
+}
+.call-view .leaf-mast nav button[aria-pressed='true'] {
+  color: var(--glow);
+}
+.call-bottom a,
+.call-bottom button {
+  color: var(--hint);
+}
+.call-view .brass-go {
+  background: var(--glow);
+  color: #1d2420;
+  padding: 0 1.7em;
+  min-height: 3.36em;
+  letter-spacing: 0.08em;
+  font-weight: 530;
+  white-space: nowrap;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.09em;
+  transition:
+    background-color 0.25s,
+    transform 0.21s;
+}
+.call-view .brass-go:hover {
+  background: #ffdfa8;
+  transform: translateY(-2px);
+}
+.call-view .brass-go:active {
+  transform: translateY(1px);
+}
+.call-view .quiet-key,
+.pull-label,
+.claim-pair button {
+  color: var(--glow);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  font-size: 0.93em;
+  display: inline-flex;
+  gap: 12px;
+  min-height: 43px;
+  align-items: center;
+}
+.call-view .quiet-key,
+.pull-label {
+  color: var(--hint);
+}
+.call-view .quiet-key:hover,
+.call-view .claim-pair button:hover {
+  color: var(--cream);
+}
+.call-overline {
+  display: flex;
+  align-items: center;
+  color: var(--glow);
+  letter-spacing: 0.17em;
+  font-size: clamp(13px, 1vw, 20px);
+  line-height: 1.6;
+  margin-bottom: clamp(26px, 3.45vh, 54px);
+}
+.call-overline::before {
+  content: '';
+  width: 29px;
+  background: currentColor;
+  height: 1px;
+  margin-right: 18px;
+}
+.call-overline i {
+  font: 400 1.08em var(--mono);
+  letter-spacing: 0.02em;
+  margin: 0 0.59em;
+}
+.call-view p {
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.19vw, 27px);
+  color: var(--cold);
+  letter-spacing: 0.063em;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.bell-entry,
+.bell-report,
+.bell-bench {
+  width: min(100%, 2640px);
+  margin: auto;
+  display: grid;
+  align-items: center;
+  font-size: clamp(15px, 1.14vw, 25px);
+  flex: 1;
+  position: relative;
+}
+.bell-entry {
+  grid-template-columns: 43% 57%;
+  min-height: 470px;
+}
+.before-dawn {
+  padding-left: var(--gutter);
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.before-dawn button,
+.before-dawn a {
+  pointer-events: auto;
+}
+.bell-entry h1 {
+  font-size: clamp(56px, 5.65vw, 139px);
+  letter-spacing: 0.099em;
+  line-height: 1.29;
+  white-space: nowrap;
+}
+.bell-entry h1.on-line {
+  font-size: clamp(35px, 3.53vw, 87px);
+  letter-spacing: 0.077em;
+  line-height: 1.55;
+  margin-left: -0.5em;
+}
+.bell-entry h1.on-line br + * {
+  margin-left: 0.5em;
+}
+.bell-entry h1.on-line span {
+  margin-left: -0.527em;
+}
+.bell-entry .call-caption {
+  margin-top: 1.39em;
+  letter-spacing: 0.085em;
+  font: 430 clamp(17px, 1.44vw, 33px)/1.96 var(--serif);
+  color: #e7e5d5;
+}
+.call-caption b {
+  font: italic 500 1.34em/0.8 var(--roman);
+  color: var(--glow);
+  letter-spacing: 0.069em;
+}
+.phone-tools,
+.docket-join,
+.pbx-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.26vw, 55px);
+  margin-top: 2.28em;
+}
+.phone-tools .brass-go {
+  min-width: 10.2em;
+}
+.telephone-lot {
+  position: relative;
+  align-self: stretch;
+}
+.call-view .receiver {
+  position: absolute;
+  top: 48%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+  width: min(105%, 91svh);
+  min-width: min(98%, 538px);
+  aspect-ratio: 1/0.92;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pinch-zoom;
+  -webkit-touch-callout: none;
+}
+.receiver.is-lifted {
+  cursor: grabbing;
+}
+.receiver img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7.1% 92%, transparent),
+    linear-gradient(transparent, #000 6.7% 93%, transparent);
+  mask-composite: intersect;
+}
+.call-view .receiver:focus-visible {
+  outline-offset: -19px;
+  outline-width: 1px;
+}
+.part-0 {
+  background:
+    radial-gradient(ellipse 56% 71% at 48% 27%, #39372b 0%, transparent 64%),
+    radial-gradient(ellipse 63% 83% at 85% 62%, #122c3a, transparent 70%),
+    linear-gradient(119deg, #0b1b20 0%, #101f21 53%, #09151c);
+}
+.pull-telltale {
+  position: absolute;
+  left: 53%;
+  top: calc(12% - var(--grip, 0) * 12%);
+  width: 36px;
+  height: 2px;
+  background: var(--glow);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.is-lifted .pull-telltale {
+  opacity: 0.66;
+}
+
+.call-view .brass-go {
+  font-size: inherit;
+}
+.bell-report {
+  grid-template-columns: 45% 48%;
+  gap: 7%;
+  padding: clamp(21px, 3vh, 41px) var(--gutter) clamp(36px, 4vh, 72px);
+  min-height: 560px;
+}
+.bell-report h1,
+.bell-bench h1 {
+  font-size: clamp(45px, 4.82vw, 118px);
+  line-height: 1.4;
+}
+.bell-report p {
+  margin-top: 1.68em;
+  max-width: 25em;
+  line-height: 1.96;
+}
+.claim-pair {
+  display: flex;
+  gap: 2.34em;
+  align-items: center;
+  margin-top: 1.9em;
+}
+.claim-pair button {
+  border-bottom: 1px solid #e8bd7ba1;
+  padding-bottom: 0.16em;
+  min-height: 48px;
+  font-size: 1.13em;
+  gap: 0.74em;
+}
+.part-1 {
+  background:
+    radial-gradient(ellipse 54% 73% at 77% 43%, #544631b8, transparent 68%),
+    radial-gradient(ellipse 60% 92% at 24% 50%, #11292b, transparent 78%),
+    linear-gradient(107deg, #0e2027 0%, #071619 69%, #1a2925);
+}
+.dawn-slip,
+.bell-ledger {
+  color: #172e2e;
+  background-color: #f2e8cf;
+  isolation: isolate;
+  position: relative;
+  justify-self: center;
+  box-shadow:
+    inset 0 0 2px 1px #d4b4884a,
+    1px 1px #c0ac86,
+    3px 8px 18px #150f0a49,
+    -15px 35px 54px #061119bf;
+  --dimm: #4d5d57;
+  --stamp: #a2381b;
+}
+.dawn-slip:before,
+.bell-ledger:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.31;
+}
+.dawn-slip {
+  width: min(100%, 29.5em);
+  max-width: 45.8vh;
+  min-width: min(100%, 310px);
+  transform: rotate(3.7deg);
+  padding: 1.2em;
+  border-radius: 2px;
+  background-image: linear-gradient(100deg, #fff6db, #e9ddc0 22%, #f9e9ce 41%, #f5eacd 90%, #e4d5b7);
+  font-size: clamp(13px, min(1.23vw, 1.97vh), 27px);
+}
+.dawn-slip:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    179deg,
+    transparent 47%,
+    #fff8d751 49%,
+    #62441a20 50%,
+    #c1946408 52%,
+    transparent 56%
+  );
+  pointer-events: none;
+}
+.statement {
+  border: 0.09em solid #395047;
+  outline: 1px solid #395047;
+  outline-offset: -0.34em;
+  padding: 1.12em 1.34em;
+}
+.receipt-brand,
+.after-date,
+.missing-mark,
+.signature,
+.overnight,
+.overnight-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.receipt-brand {
+  color: #173333;
+}
+.receipt-brand b {
+  font: 585 1.53em/1.55 var(--serif);
+  letter-spacing: 0.137em;
+}
+.receipt-brand i {
+  font: italic 500 1.32em var(--roman);
+  letter-spacing: 0.011em;
+}
+.after-date {
+  font-size: 0.87em;
+  letter-spacing: 0.08em;
+  color: #374e46;
+  padding: 0.65em 0 0.86em;
+  border-bottom: 2px solid #23453b;
+}
+.after-date small,
+.overnight-key small {
+  font: 400 1.04em var(--mono);
+  margin-left: 0.79em;
+}
+.after-date span {
+  margin-left: auto;
+}
+.sole-mark {
+  min-height: 10.6em;
+  font: 520 1em/1.3 var(--serif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.16em;
+  border-bottom: 1px dotted #38534ccc;
+}
+.sole-mark span {
+  writing-mode: vertical-rl;
+  font-size: 1.04em;
+  letter-spacing: 0.34em;
+}
+.sole-mark strong {
+  font: 500 11em/0.87 var(--roman);
+  color: var(--stamp);
+  transform: translateY(-0.081em);
+}
+.sole-mark small {
+  font-size: 1.1em;
+  align-self: end;
+  padding-bottom: 2.7em;
+}
+.missing-mark {
+  line-height: 2.94;
+  border-bottom: 1px solid #958b74a1;
+  letter-spacing: 0.1em;
+  font: 460 1.08em/2.9 var(--serif);
+}
+.missing-mark i {
+  color: #6d614c;
+  font: 400 0.87em/1.43 var(--serif);
+}
+.signature {
+  gap: 1em;
+  height: 5.2em;
+  font-size: 0.88em;
+  letter-spacing: 0.09em;
+  color: #374e46;
+}
+.signature i {
+  margin-left: auto;
+  width: 58%;
+  border-bottom: 1px solid #424c3f;
+  height: 1.7em;
+}
+.docket-left h1 {
+  font-size: clamp(36px, 3.63vw, 94px);
+  white-space: nowrap;
+  line-height: 1.58;
+  margin-bottom: 0.44em;
+}
+.docket-left h1 b {
+  font: italic 500 1.42em/0.74 var(--roman);
+  letter-spacing: 0.012em;
+  color: var(--glow);
+  display: inline-block;
+  min-width: 1.04em;
+  text-align: center;
+}
+.docket-left .call-overline {
+  margin-bottom: 1.21em;
+}
+.witness-count {
+  min-height: 8.2em;
+}
+.witness-count span {
+  font-size: 1.08em;
+  letter-spacing: 0.065em;
+  color: #e8ecdf;
+  line-height: 1.8;
+}
+.witness-count span b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.witness-count p {
+  margin-top: 0.5em;
+  font-size: 1em;
+  max-width: 26em;
+  color: var(--hint);
+}
+.further {
+  display: grid;
+  margin-top: 1.42em;
+  max-width: 29em;
+}
+.further button {
+  min-height: 3.78em;
+  font-size: 0.99em;
+  display: flex;
+  gap: 1.28em;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  letter-spacing: 0.054em;
+}
+.further button:hover {
+  border-color: var(--glow);
+}
+.further button:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.further button > i {
+  font: italic 500 1.34em/1 var(--roman);
+  color: var(--hint);
+}
+.further button b {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  font-weight: 485;
+  gap: 0.71em;
+  letter-spacing: 0.047em;
+  color: var(--glow);
+}
+.further button u,
+.further button[aria-pressed='true'] em {
+  display: none;
+}
+.further button[aria-pressed='true'] u {
+  display: inline;
+  text-decoration: none;
+}
+.further button em {
+  font-style: normal;
+}
+.docket-join {
+  margin-top: 1.86em;
+  gap: 1.8em;
+}
+.bell-ledger {
+  width: min(100%, 32.7em);
+  padding: 1.8em 2.38em 1.59em;
+  transform: rotate(1.2deg);
+  background-image: linear-gradient(106deg, #fceccc, #f5ebce 50%, #ede6d5 74%, #f6eacf);
+  font-size: clamp(13px, min(1.17vw, 1.86svh), 28px);
+}
+.bell-ledger:after,
+.cut-top {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.46em;
+  bottom: -0.422em;
+  background:
+    linear-gradient(-135deg, #f4e7cf 32%, transparent 33%) 50% 0/0.85em 0.85em,
+    linear-gradient(135deg, #f4e7cf 32%, transparent 33%) 50% 0/0.85em 0.85em;
+  pointer-events: none;
+}
+.cut-top {
+  top: -0.398em;
+  transform: rotate(180deg);
+}
+.overnight {
+  height: 4.05em;
+  border-bottom: 1px solid #6a7568c4;
+  font: 540 1.16em var(--serif);
+  letter-spacing: 0.11em;
+}
+.overnight b {
+  font: 500 3.23em/1 var(--roman);
+  margin: -0.13em 0.23em 0 auto;
+  color: var(--stamp);
+}
+.overnight small {
+  font-size: 0.84em;
+}
+.booking {
+  font-size: 0.99em;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 10% 21% 18% 16% 15% 15% 5%;
+  text-align: center;
+  letter-spacing: 0.038em;
+  min-height: 2.84em;
+  border-bottom: 1px solid #28483e40;
+  position: relative;
+}
+.booking span {
+  white-space: nowrap;
+}
+.booking svg {
+  justify-self: end;
+}
+.booking.label {
+  color: var(--dimm);
+  font-weight: 525;
+  min-height: 2.43em;
+  font-size: 0.925em;
+  border-bottom: 1px solid #768072;
+}
+.booking em,
+.booking > i {
+  font: 400 0.96em var(--mono);
+  letter-spacing: 0.04em;
+}
+.booking em {
+  color: #4a5e54;
+}
+.booking[data-shut='true'] {
+  color: #5f6459;
+}
+.booking[data-shut='true']:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 37%;
+  top: 54%;
+  border-top: 1px solid #a13c2377;
+  transform: rotate(-1deg);
+}
+.booking:focus-visible,
+.booking:hover {
+  background: #eee3bf;
+  outline: 1px solid #705a31 !important;
+  outline-offset: 0 !important;
+}
+.stamp {
+  font: 480 1.3em/1 var(--serif);
+  display: grid;
+  place-items: center;
+}
+.stamp i {
+  font-style: normal;
+}
+.stamp[data-hit='true'] {
+  color: #173c37;
+  font-weight: 615;
+}
+.stamp[data-hit='false'] {
+  color: var(--stamp);
+  font-weight: 510;
+  font-size: 1.51em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp i {
+    animation: hit-mark 0.36s both cubic-bezier(0.15, 0.7, 0.28, 1);
+  }
+  @keyframes hit-mark {
+    from {
+      opacity: 0.25;
+      transform: scale(1.56) rotate(-9deg);
+    }
+  }
+}
+.overnight-key {
+  margin-top: 1.2em;
+  font-size: 0.88em;
+  color: #354b40;
+  letter-spacing: 0.071em;
+}
+.overnight-key span {
+  display: flex;
+  align-items: center;
+  gap: 0.47em;
+}
+.overnight-key i,
+.overnight-key b {
+  font: 600 1.22em var(--serif);
+}
+.overnight-key b {
+  color: var(--stamp);
+}
+
+.part-0 {
+  background:
+    radial-gradient(ellipse at 74% 51%, #172c35, transparent 58%),
+    linear-gradient(141deg, #0b1b20, #0a151e 76%, #081215);
+}
+.receiver:before {
+  content: '';
+  background-image: var(--felt);
+  background-size: 100% 100%;
+  width: 360%;
+  height: 340%;
+  left: -195%;
+  top: -120%;
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  mask-image:
+    linear-gradient(90deg, transparent 49.7%, #0003 51.7%, #000 56% 81%, #0004 86%, transparent 92%),
+    linear-gradient(transparent 19%, #000 34% 66%, transparent 81%);
+  mask-composite: intersect;
+}
+.receiver img {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5.6% 91%, transparent),
+    linear-gradient(transparent, #000 6.4% 96%, transparent);
+}
+.bell-entry h1.on-line {
+  margin-left: 0;
+}
+.bell-entry h1.on-line span {
+  margin-left: -0.559em;
+}
+.bell-bench {
+  padding: clamp(16px, 2.4svh, 48px) var(--gutter) clamp(28px, 4.6svh, 90px);
+  grid-template-columns: 39% 54%;
+  column-gap: 7%;
+  grid-template-rows: 1fr auto;
+  align-items: stretch;
+}
+.probe-question {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+}
+.probe-question .call-overline {
+  margin-bottom: 1.26em;
+}
+.bell-bench h1 {
+  font-size: clamp(34px, 3.32vw, 87px);
+}
+.probe-verdict {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: start;
+}
+.bell-bench p {
+  font-size: 1em;
+  line-height: 1.88;
+  letter-spacing: 0.043em;
+}
+.bell-bench .probe-target {
+  margin-top: 1em;
+  max-width: 25.5em;
+}
+.bell-bench .probe-summary h2 {
+  font: 525 1.39em/1.55 var(--serif);
+  letter-spacing: 0.08em;
+  margin-top: 1.05em;
+  color: var(--glow);
+}
+.probe-summary p {
+  margin-top: 0.35em;
+  min-height: 3.8em;
+  max-width: 26em;
+  text-wrap: pretty;
+}
+.pbx-totals {
+  margin-top: 1.4em;
+}
+.pbx-actions {
+  margin-top: 1.67em;
+}
+.meter-line {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 16% 29% 29% 26%;
+  border-bottom: 1px solid var(--hair);
+  line-height: 2.39;
+  font-size: 0.9em;
+  letter-spacing: 0.065em;
+}
+.meter-line > *:not(:first-child) {
+  text-align: right;
+}
+.meter-line:first-child {
+  color: var(--hint);
+}
+.meter-line b {
+  font: 400 1.19em/1.95 var(--mono);
+  letter-spacing: 0.033em;
+  color: #fff4d5;
+}
+.meter-line b em {
+  font: 400 0.86em/1.4 var(--mono);
+  color: var(--hint);
+}
+.pbx-totals .ratio-help {
+  color: var(--hint);
+  font-size: 0.855em;
+  letter-spacing: 0.065em;
+  margin-top: 0.61em;
+}
+.pbx-totals .pbx-solution {
+  font-size: 0.91em;
+  letter-spacing: 0.061em;
+  color: #dbe0d4;
+  margin-top: 0.78em;
+}
+.pbx-case {
+  grid-column: 2;
+  grid-row: 1/-1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(21px, 3.53vh, 54px);
+  font-size: clamp(13px, 1.1vw, 26px);
+}
+.part-2 {
+  background:
+    radial-gradient(ellipse 45% 60% at 70% 36%, #493f2a, transparent 81%),
+    radial-gradient(ellipse 57% 80% at 4% 55%, #162f31, transparent 81%),
+    linear-gradient(133deg, #112124, #05131c 91%);
+}
+.pbx {
+  --hair: #9ba29560;
+  --ink: #eddfbe;
+  color: var(--ink);
+  position: relative;
+  box-sizing: border-box;
+  padding: 5.6% 6.8% 5%;
+  border-radius: 1.81em;
+  background: linear-gradient(99deg, #162624 0%, #283932 22%, #1a2f2d 49%, #112525 96%, #0e1e1e);
+  box-shadow:
+    inset 0 0 5px #060e0d,
+    inset 0 0 0 0.16em #e6c173,
+    inset -3px 2px 2px 0.2em #b99762,
+    inset 0 0 0 0.34em #67471a,
+    inset 0 0 0 0.46em #331b11,
+    inset 1px 0 0.56em 0.39em #081614,
+    inset 0.3em 0.78em 1em #6386865e,
+    0 0.27em 0.16em #663517,
+    0 0.43em 0 #361e10,
+    0.33em 1.12em 1.1em #060e0dbf,
+    -0.84em 2.33em 3.4em #0009;
+}
+.pbx:before {
+  content: '';
+  inset: 0.46em;
+  position: absolute;
+  pointer-events: none;
+  border-radius: 1.52em;
+  background-image: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+.riveted {
+  width: 1.1em;
+  height: 1.1em;
+  background: var(--nail) center/cover no-repeat;
+  position: absolute;
+  filter: drop-shadow(0.1em 0.15em 0.12em #061315c2);
+}
+.rivet-0,
+.rivet-1 {
+  top: 1.02em;
+}
+.rivet-0,
+.rivet-2 {
+  left: 1.02em;
+}
+.rivet-1,
+.rivet-3 {
+  right: 1.02em;
+  transform: rotate(86deg);
+}
+.rivet-2,
+.rivet-3 {
+  bottom: 1.02em;
+}
+.rivet-2 {
+  transform: rotate(37deg);
+}
+.pbx-serial,
+.pbx-key,
+.trace-caption,
+.pbx-trace,
+.trace-caption button {
+  display: flex;
+  align-items: center;
+}
+.pbx-serial {
+  justify-content: space-between;
+  font: 500 1.34em var(--serif);
+  letter-spacing: 0.13em;
+  gap: 1.46em;
+  padding-left: 0.9em;
+  padding-right: 0.9em;
+}
+.pbx-serial small {
+  font: 400 0.85em var(--mono);
+  letter-spacing: 0.037em;
+}
+.grating {
+  height: 0.72em;
+  flex: 1;
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    #050b0b80 0 0.11em,
+    #ffffff1a 0.119em 0.163em,
+    transparent 0.164em 0.347em
+  );
+}
+.lampbox {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 1.04em;
+  margin-top: 1.63em;
+  padding: 1em 0.25em 1.31em;
+  border-radius: 0.67em;
+  background: linear-gradient(105deg, #050c0c53, #040a0a4a 48%, #0003);
+  box-shadow:
+    inset 0.18em 0.18em 0.36em #0409089c,
+    0 0.067em #afc8ab4f,
+    0 -0.05em #060a0c9c;
+}
+.call-bank {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+}
+.pbx-slot {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  grid-template-rows: 1.28em 2.4em 2.4em;
+  gap: 0.45em;
+  padding: 0.29em 0.11em;
+  font: 400 1.05em/1 var(--mono);
+  letter-spacing: 0.058em;
+}
+.pbx button:focus-visible {
+  outline-offset: 0;
+}
+.pbx-slot.keynames {
+  font-family: var(--sans);
+  font-size: 1em;
+  grid-template-rows: 1.344em 2.52em 2.52em;
+  gap: 0.475em;
+  padding: 0.304em 0.113em;
+  color: #cfceb1;
+}
+.pbx-slot.keynames span:first-child {
+  font-size: 0.86em;
+}
+.pbx-slot[aria-pressed='true'],
+.pbx-slot:hover {
+  position: relative;
+}
+.pbx-slot[aria-pressed='true']:before,
+.pbx-slot:hover:before {
+  pointer-events: none;
+  position: absolute;
+  content: '';
+  inset: -0.23em 0.14em -0.32em;
+  border: 1px solid #f6ca83;
+  border-radius: 0.42em;
+  background: #fbf5d809;
+}
+.pbx-slot:hover:not([aria-pressed='true']):before {
+  opacity: 0.5;
+}
+.pbx-slot[data-stop='true'] span:first-child {
+  text-decoration: underline;
+  text-decoration-color: #ffc58a;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 0.22em;
+  color: #ffce9b;
+}
+.buzzer {
+  display: grid;
+  place-items: center;
+  width: 2.16em;
+  height: 2.16em;
+  position: relative;
+  border-radius: 50%;
+  background: var(--off) center/100% no-repeat;
+  box-shadow:
+    0.03em 0.2em 0.4em #010508de,
+    0 -0.083em 0.024em #667a684d;
+}
+.buzzer i {
+  position: absolute;
+  inset: 0;
+  background: var(--lit) center/100% no-repeat;
+  opacity: 0;
+  transition: opacity 0.23s;
+}
+.buzzer[data-on='true'] i {
+  opacity: 1;
+}
+.buzzer:before {
+  content: '';
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  background-color: #ffe1ae;
+  box-shadow:
+    0 0 1em #ffb34ec9,
+    0 0 2em #ff94084d;
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.buzzer[data-on='true']:before {
+  opacity: 1;
+}
+.buzzer.listening:after {
+  content: '';
+  position: absolute;
+  inset: -0.17em;
+  border: 2px solid var(--glow);
+  border-radius: 50%;
+}
+.switch-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.48em;
+  align-items: center;
+}
+.rocker {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 0.24em;
+  font-size: 0.98em;
+  letter-spacing: 0.09em;
+  padding: 0.22em 0;
+}
+.rocker + .rocker {
+  border-left: 1px solid var(--hair);
+}
+.rocker i {
+  width: 4.64em;
+  height: 3.54em;
+  background: var(--left) no-repeat 50% 50%/100%;
+  filter: drop-shadow(0.19em 0.36em 0.19em #040f0fd1);
+}
+.rocker[aria-checked='true'] i {
+  background-image: var(--right);
+}
+.rocker em {
+  font-size: 1.06em;
+  letter-spacing: 0.07em;
+  color: #ffd293;
+  font-style: normal;
+}
+.rocker:hover em {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.pbx-key {
+  margin-top: 1.5em;
+  justify-content: space-around;
+  text-align: center;
+  font-size: 0.87em;
+  letter-spacing: 0.068em;
+  color: #cbd1ba;
+  gap: 0.5em;
+}
+.scanner {
+  max-width: 43em;
+  width: 95%;
+  margin: auto;
+  padding-top: 0.52em;
+}
+.trace-caption {
+  letter-spacing: 0.12em;
+  gap: 0.24em;
+  font-size: 1.01em;
+}
+.trace-caption b {
+  font: 400 1.21em var(--mono);
+  letter-spacing: 0.077em;
+  color: var(--glow);
+}
+.trace-caption button {
+  margin-left: auto;
+  min-height: 36px;
+  gap: 0.65em;
+  font-size: 0.91em;
+  letter-spacing: 0.11em;
+  color: var(--glow);
+}
+.tap-pair {
+  display: grid;
+  gap: 2em;
+  grid-template-columns: 1fr 1fr;
+}
+.pbx-trace {
+  border-top: 1px solid var(--hair);
+  gap: 0.73em;
+  line-height: 2.84;
+  letter-spacing: 0.046em;
+  white-space: nowrap;
+}
+.pbx-trace small {
+  font-size: 0.89em;
+  color: var(--hint);
+}
+.pbx-trace b {
+  margin-left: auto;
+  color: var(--cream);
+  font-weight: 490;
+}
+.pbx-trace b.failed,
+.pbx-trace.listening small {
+  color: var(--glow);
+}
+.pbx-trace.listening {
+  border-color: var(--glow);
+}
+@media (min-width: 1550px) {
+  .bell-bench {
+    grid-template-columns: 38% 55%;
+  }
+  .pbx-case {
+    font-size: clamp(16px, 1.035vw, 25px);
+  }
+}
+@media (min-width: 850px) and (max-height: 820px) {
+  .bell-bench {
+    padding: 16px var(--gutter) 21px;
+  }
+  .bell-bench h1 {
+    font-size: clamp(32px, 2.84vw, 56px);
+  }
+  .probe-target {
+    font-size: 0.97em;
+  }
+  .pbx-case {
+    font-size: clamp(13px, min(1.11vw, 1.86svh), 23px);
+    gap: 1.51em;
+  }
+  .pbx {
+    padding-top: 3.4%;
+    padding-bottom: 3.4%;
+  }
+  .pbx-serial {
+    font-size: 1.21em;
+  }
+  .lampbox {
+    margin-top: 1.13em;
+    row-gap: 0.71em;
+    padding: 0.85em 0 1em;
+  }
+  .switch-row {
+    margin-top: 1em;
+  }
+  .pbx-key {
+    margin-top: 0.91em;
+  }
+  .pbx-slot {
+    grid-template-rows: 1.3em 2em 2em;
+  }
+  .pbx-slot.keynames {
+    grid-template-rows: 1.35em 2.1em 2.1em;
+  }
+  .buzzer {
+    width: 1.96em;
+    height: 1.96em;
+  }
+  .pbx-actions,
+  .pbx-totals {
+    margin-top: 1.09em;
+  }
+}
+
+.pbx button:focus-visible {
+  outline-offset: 2px;
+}
+.bell-ledger:before,
+.dawn-slip:before {
+  opacity: 0.176;
+}
+.bell-ledger {
+  font-size: clamp(13px, min(1.16vw, 1.779svh), 28px);
+}
+.part-0 .call-bottom {
+  background: transparent;
+}
+@media (min-width: 850px) {
+  .part-2,
+  .part-1 {
+    --mast: clamp(66px, 8.3svh, 105px);
+    --base: clamp(61px, 8.44svh, 118px);
+  }
+  .bell-bench {
+    padding-block: clamp(14px, 1.72svh, 39px) clamp(20px, 2.3svh, 45px);
+  }
+  .pbx-case {
+    font-size: clamp(13px, min(1.148vw, 1.689svh), 26px);
+    gap: 1.7em;
+  }
+  .pbx {
+    padding-block: clamp(23px, 3svh, 49px) clamp(19px, 2.5svh, 43px);
+  }
+  .pbx-serial {
+    font-size: 1.28em;
+  }
+  .lampbox {
+    margin-top: 1.39em;
+    row-gap: 1.15em;
+    padding: 1em 0.49em 1.17em;
+  }
+  .switch-row {
+    margin-top: 1.35em;
+  }
+  .pbx-key {
+    margin-top: 1.16em;
+  }
+  .pbx-slot {
+    grid-template-rows: 1.28em 2.3em 2.3em;
+  }
+  .pbx-slot.keynames {
+    grid-template-rows: 1.34em 2.415em 2.415em;
+  }
+  .pbx-totals {
+    margin-top: 1.25em;
+  }
+  .pbx-actions {
+    margin-top: 1.61em;
+  }
+}
+@media (min-width: 850px) and (max-height: 820px) {
+  .pbx {
+    padding-block: 3.1% 3.15%;
+  }
+  .lampbox {
+    margin-top: 1.24em;
+    row-gap: 0.95em;
+    padding: 0.86em 0.28em 1em;
+  }
+  .switch-row {
+    margin-top: 1.11em;
+  }
+  .pbx-slot {
+    grid-template-rows: 1.28em 2.09em 2.09em;
+  }
+  .pbx-slot.keynames {
+    grid-template-rows: 1.344em 2.19em 2.19em;
+  }
+  .pbx-case {
+    gap: 1.24em;
+  }
+  .pbx-actions {
+    margin-top: 1.15em;
+  }
+  .pbx-key {
+    margin-top: 0.92em;
+  }
+}
+@media (min-width: 850px) and (max-width: 1140px) {
+  .bell-bench {
+    grid-template-columns: 40% 55%;
+    column-gap: 5%;
+  }
+  .call-view {
+    --gutter: 6.7vw;
+  }
+  .bell-bench h1 {
+    font-size: 3.8vw;
+  }
+  .meter-line {
+    font-size: 0.881em;
+  }
+  .pbx-case {
+    font-size: 13px;
+  }
+  .bell-bench {
+    padding-inline: 5.76vw;
+  }
+  .docket-left h1 {
+    font-size: 3.85vw;
+  }
+  .bell-report {
+    column-gap: 5%;
+    grid-template-columns: 46% 49%;
+  }
+  .docket-join {
+    gap: 1.11em;
+  }
+  .docket-join .brass-go {
+    font-size: 0.965em;
+    padding: 0 1.25em;
+  }
+  .bell-ledger {
+    padding-inline: 1.61em;
+  }
+  .tap-pair {
+    gap: 1.14em;
+  }
+  .pbx-trace {
+    gap: 0.51em;
+  }
+  .bell-entry h1.on-line {
+    font-size: 3.8vw;
+  }
+  .bell-entry h1 {
+    font-size: 5.5vw;
+  }
+  .phone-tools {
+    gap: 1em;
+  }
+  .phone-tools .brass-go {
+    min-width: 9em;
+    padding-inline: 1.06em;
+  }
+  .pbx {
+    padding-inline: 5.6%;
+  }
+}
+@media (max-width: 849px) {
+  .call-view {
+    --gutter: 7vw;
+  }
+  .bell-entry,
+  .bell-report,
+  .bell-bench {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 660px;
+  }
+  .bell-entry {
+    align-items: stretch;
+    min-height: 0;
+    padding: clamp(24px, 4svh, 40px) 0 clamp(26px, 4svh, 51px);
+  }
+  .before-dawn {
+    display: contents;
+  }
+  .call-overline {
+    font-size: 13px;
+    margin-bottom: 1.3em;
+    letter-spacing: 0.141em;
+  }
+  .call-overline:before {
+    width: 23px;
+    margin-right: 12px;
+  }
+  .greeting-text {
+    margin-left: max(var(--gutter), 9.9%);
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .bell-entry h1,
+  .bell-report h1 {
+    font-size: clamp(40px, 10.75vw, 74px);
+    letter-spacing: 0.089em;
+  }
+  .bell-entry h1.on-line {
+    font-size: clamp(28px, 7.37vw, 48px);
+    line-height: 1.4;
+  }
+  .bell-entry .call-caption {
+    margin-top: 0.9em;
+    font-size: clamp(15px, 4.13vw, 22px);
+    letter-spacing: 0.048em;
+    line-height: 1.8;
+  }
+  .telephone-lot {
+    order: 2;
+    align-self: center;
+    width: min(101%, 59svh);
+    min-width: min(100%, 390px);
+    aspect-ratio: 1/0.92;
+    position: relative;
+    margin-top: clamp(-43px, -4.9svh, -28px);
+    margin-bottom: 4px;
+    z-index: 0;
+  }
+  .call-view .receiver {
+    width: 100%;
+    left: 50%;
+    top: 50%;
+  }
+  .call-view .receiver:before {
+    mask-image:
+      linear-gradient(90deg, transparent 49.9%, #000 56% 81%, transparent 89%),
+      linear-gradient(transparent 22%, #000 36% 64%, transparent 81%);
+  }
+  .part-0 {
+    background: linear-gradient(158deg, #0d2025, #0d1d21 54%, #0b1d2d);
+  }
+  .bell-entry:has(.on-line) .telephone-lot {
+    margin-top: -0.2em;
+  }
+  .phone-tools {
+    order: 3;
+    justify-content: center;
+    gap: 1.5em;
+    position: relative;
+    z-index: 1;
+    margin-top: 0.67em;
+  }
+  .phone-tools .brass-go {
+    min-width: 9.25em;
+  }
+  .bell-report,
+  .bell-bench {
+    gap: 2.1em;
+    padding: clamp(15px, 3.7svh, 30px) var(--gutter) 3em;
+  }
+  .bell-report {
+    align-items: stretch;
+  }
+  .latched .log-blank {
+    display: contents;
+  }
+  .latched .claim-pair {
+    order: 4;
+    margin: 0 auto;
+  }
+  .bell-report.latched {
+    gap: 0;
+    padding-bottom: 1.9em;
+  }
+  .latched h1 br {
+    display: none;
+  }
+  .latched p {
+    font-size: 16px;
+    margin: 1em 0;
+    max-width: 100%;
+  }
+  .latched h1 {
+    font-size: clamp(28px, 7.65vw, 53px);
+  }
+  .dawn-slip {
+    margin: 1em auto 2.18em;
+    align-self: center;
+    transform: rotate(2deg);
+    min-width: 0;
+    width: min(26em, 97%);
+    font-size: clamp(12px, 3.33vw, 16px);
+    padding: 0.97em;
+  }
+  .statement {
+    padding: 0.95em 1.49em 0.42em;
+  }
+  .sole-mark {
+    min-height: 7.78em;
+    font-size: 1em;
+  }
+  .sole-mark strong {
+    font-size: 8em;
+  }
+  .sole-mark small {
+    padding-bottom: 1.43em;
+  }
+  .missing-mark {
+    line-height: 2.32;
+  }
+  .signature {
+    height: 4.27em;
+  }
+  .docket-left h1 {
+    font-size: clamp(28px, 7.66vw, 49px);
+    margin-bottom: 0.24em;
+  }
+  .witness-count {
+    min-height: 0;
+  }
+  .witness-count p {
+    max-width: 100%;
+    margin-top: 0.39em;
+  }
+  .witness-count span {
+    font-size: 1.02em;
+    letter-spacing: 0.043em;
+  }
+  .further {
+    margin-top: 0.85em;
+    max-width: none;
+  }
+  .further button {
+    min-height: 3.29em;
+  }
+  .docket-join {
+    margin-top: 1.2em;
+    gap: 1.33em;
+  }
+  .docket-join .brass-go {
+    padding: 0 1.2em;
+    font-size: 0.94em;
+    min-height: 3.21em;
+  }
+  .docket-join .quiet-key {
+    font-size: 0.91em;
+  }
+  .bell-ledger {
+    width: min(100%, 31.8em);
+    align-self: center;
+    padding: 1.66em 1.43em;
+    font-size: clamp(13px, 3.52vw, 16px);
+    transform: rotate(0.5deg);
+  }
+  .booking {
+    min-height: 3.04em;
+  }
+  .pbx-case {
+    width: min(100%, 560px);
+    align-self: center;
+    gap: 1.147em;
+    font-size: clamp(13px, 3.4vw, 16px);
+  }
+  .bell-bench {
+    gap: 1.41em;
+    padding-inline: var(--edge);
+  }
+  .probe-question,
+  .probe-verdict {
+    align-self: stretch;
+    margin-inline: calc(var(--gutter) - var(--edge));
+  }
+  .bell-bench h1 {
+    font-size: clamp(27px, 6.99vw, 45px);
+  }
+  .bell-bench h1 br {
+    display: none;
+  }
+  .bell-bench .probe-target {
+    max-width: none;
+    font-size: 1.03em;
+    line-height: 1.8;
+    margin-top: 0.84em;
+  }
+  .pbx {
+    padding: 1.56em 5.2% 1.27em;
+  }
+  .pbx-serial {
+    font-size: 1.15em;
+    gap: 1.03em;
+    padding-inline: 1.26em;
+  }
+  .lampbox {
+    margin-top: 1.31em;
+    row-gap: 1.22em;
+    padding: 1em 0.1em;
+  }
+  .switch-row {
+    margin-top: 1.16em;
+  }
+  .rocker {
+    letter-spacing: 0.048em;
+  }
+  .rocker i {
+    width: 4.41em;
+    height: 3.32em;
+  }
+  .pbx-key {
+    margin-top: 1.28em;
+    letter-spacing: 0.018em;
+    font-size: 0.91em;
+  }
+  .trace-caption {
+    font-size: 1.09em;
+  }
+  .tap-pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .pbx-trace {
+    font-size: 1.085em;
+    line-height: 2.62;
+  }
+  .pbx-trace small {
+    font-size: 0.97em;
+  }
+  .pbx-trace b {
+    margin-left: auto;
+  }
+  .pbx-totals {
+    margin-top: 0;
+  }
+  .pbx-actions {
+    margin-top: 1.14em;
+  }
+  .meter-line {
+    font-size: 0.99em;
+    line-height: 2.65;
+  }
+  .pbx-totals .ratio-help {
+    font-size: 0.905em;
+  }
+  .probe-summary p {
+    max-width: none;
+    min-height: 0;
+  }
+  .bell-bench .probe-summary h2 {
+    margin-top: 0.86em;
+  }
+}
+@media (max-width: 370px) {
+  .call-view {
+    --gutter: 5vw;
+  }
+  .greeting-text {
+    margin-left: 8%;
+  }
+  .call-overline {
+    font-size: 12px;
+  }
+  .phone-tools {
+    gap: 1.25em;
+  }
+  .phone-tools .brass-go {
+    font-size: 0.94em;
+    min-width: 8em;
+    padding-inline: 1.16em;
+  }
+  .phone-tools .pull-label {
+    font-size: 0.85em;
+  }
+  .bell-report,
+  .bell-bench {
+    font-size: 14px;
+  }
+  .docket-join {
+    gap: 1.27em;
+  }
+  .docket-join .brass-go {
+    font-size: 0.93em;
+  }
+  .docket-join .quiet-key {
+    font-size: 0.895em;
+  }
+  .bell-ledger {
+    padding-inline: 1.05em;
+  }
+  .pbx {
+    padding-inline: 4%;
+  }
+  .pbx-serial {
+    font-size: 1.1em;
+    padding-inline: 1.4em;
+  }
+  .pbx-slot {
+    font-size: 0.99em;
+    letter-spacing: 0.045em;
+  }
+  .pbx-key {
+    font-size: 0.839em;
+    gap: 0.28em;
+  }
+  .trace-caption,
+  .pbx-trace {
+    font-size: 1.04em;
+  }
+  .pbx-totals .ratio-help {
+    letter-spacing: 0.02em;
+  }
+  .call-view .call-bottom a,
+  .call-view .call-bottom button {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-view * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .call-view .brass-go:hover {
+    transform: none;
+  }
+}
+
+.early-call {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  letter-spacing: 0.05em;
+  color: #ad351d;
+  font: 480 clamp(14px, 1.01vw, 19px) var(--sans);
+  margin-top: 1em;
+  min-height: 38px;
+  width: fit-content;
+}
+.early-call:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.33em;
+}
+.early-call + .shift-link {
+  margin-top: 0.16em;
+}
+.pbx-key {
+  padding-inline: 1.49em;
+}
+@media (max-width: 849px) {
+  .pbx-key {
+    padding-inline: 0.28em;
+    font-size: 0.9em;
+  }
+  .pbx {
+    padding-bottom: 2.17em;
+  }
+  .rivet-2,
+  .rivet-3 {
+    bottom: 0.9em;
+  }
+  .pbx-key {
+    letter-spacing: 0.025em;
+    justify-content: space-evenly;
+  }
+}
+@media (max-width: 370px) {
+  .pbx-key {
+    font-size: 0.84em;
+  }
+}
+@media (min-width: 850px) and (max-height: 820px) {
+  .pbx-key {
+    padding-inline: 1.87em;
+  }
+}

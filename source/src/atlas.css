@@ -1,0 +1,609 @@
+.atlas-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 5px;
+  font-size: 14px;
+  color: var(--red);
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 20px;
+  width: 100%;
+  text-align: left;
+}
+.atlas-entry:hover {
+  color: var(--ink);
+}
+.atlas-entry b {
+  font-weight: 550;
+}
+.atlas-entry small {
+  font-size: 13px;
+  color: var(--gray);
+  flex: 1;
+}
+.sheet-top .map-link {
+  font-size: 14px;
+  gap: 7px;
+  display: flex;
+  align-items: center;
+  color: var(--red);
+}
+.sheet-top .map-link:hover {
+  color: var(--ink);
+}
+dialog.atlas[open] {
+  width: 100%;
+  inset: 0;
+  padding: 0 var(--outer);
+  animation: fadein 0.29s ease-out both;
+  background-color: var(--paper);
+  background-image: linear-gradient(#f8f6efec, #f8f6efec), var(--grain);
+  --h: 99px;
+}
+.atlas-head,
+.atlas-body,
+.atlas-foot {
+  width: min(1590px, 100%);
+  margin: auto;
+}
+.atlas-head,
+.atlas-head > div,
+.atlas-foot,
+.inquiries button,
+.way-title,
+.way-title > div,
+.way-links,
+.way-links > .way-enter,
+.way-source span,
+.trail-pages {
+  display: flex;
+  align-items: center;
+}
+.atlas-head,
+.atlas-foot,
+.way-title,
+.way-links,
+.trail-pages {
+  justify-content: space-between;
+}
+.atlas-head {
+  height: var(--h);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.atlas-head > div {
+  gap: 32px;
+}
+.atlas-head > div:first-child {
+  flex-direction: row-reverse;
+  gap: 22px;
+}
+.atlas-head small {
+  font: 12px var(--mono);
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+.atlas-head h1 {
+  font-size: 28px;
+  font-weight: 590;
+  letter-spacing: 0.08em;
+}
+.atlas-head button.iconbtn {
+  width: 42px;
+  height: 42px;
+  border-color: var(--line);
+}
+.atlas-body {
+  display: grid;
+  grid-template-columns: minmax(263px, 0.96fr) minmax(390px, 2fr) minmax(265px, 1.09fr);
+  column-gap: clamp(35px, 3.8vw, 83px);
+  align-items: center;
+  padding: 37px 0.7vw 42px;
+  min-height: calc(100svh - var(--h) - 75px);
+}
+.atlas-body section {
+  min-width: 0;
+}
+.atlas-list h2 {
+  font-size: clamp(23px, 1.98vw, 33px);
+  letter-spacing: 0.06em;
+  font-weight: 580;
+}
+.atlas-list p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--gray);
+  margin: 14px 0 24px;
+}
+.inquiries {
+  border-top: 1px solid var(--line);
+}
+.inquiries button {
+  gap: 15px;
+  text-align: left;
+  width: 100%;
+  min-height: 61px;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  transition: color 0.25s;
+}
+.inquiries button span {
+  font: 13px var(--mono);
+  color: var(--gray);
+}
+.inquiries button b {
+  font: 480 clamp(15px, 1.1vw, 18px)/1.6 var(--sans);
+}
+.inquiries button:hover,
+.inquiries [aria-pressed='true'] b,
+.inquiries [aria-pressed='true'] span {
+  color: var(--red);
+}
+.inquiries [aria-pressed='true'] b {
+  font-weight: 580;
+}
+.atlas-list .flexwrap {
+  margin-top: 22px;
+}
+.atlas-list .tag {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.ring-wrap {
+  width: min(100%, 69vh);
+  position: relative;
+  margin: auto;
+}
+.arc-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font: 590 clamp(14px, 1.13vw, 20px) var(--serif);
+  padding: 5px 4px;
+  background: radial-gradient(ellipse at center, #f8f6ef 44%, #f8f6ef00 77%);
+  letter-spacing: 0.035em;
+}
+.arc-label span {
+  font: 11px var(--mono);
+  color: var(--gray);
+}
+.arc-label.arc-hot,
+.arc-label:hover,
+.arc-label:hover span {
+  color: var(--red);
+}
+.ring-canvas {
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.atlas-diagram text.tiny {
+  font-size: 14px;
+  color: var(--muted);
+}
+.atlas-diagram .atlas-num {
+  font: 16px var(--mono);
+}
+.atlas-track {
+  display: grid;
+  gap: 17px;
+  justify-items: center;
+  margin-top: 25px;
+}
+.atlas-track small {
+  font-size: 12px;
+  color: var(--gray);
+  text-align: center;
+  line-height: 1.55;
+}
+.trail-pages {
+  width: 100%;
+  gap: 4px;
+}
+.trail-pages button {
+  font: 13px var(--mono);
+  padding: 8px 3px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.trail-pages button[aria-pressed='true'],
+.trail-pages button:hover {
+  color: var(--red);
+  border-color: currentColor;
+}
+.way-title {
+  color: var(--red);
+  font:
+    13px var(--mono),
+    var(--sans);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.way-title > div {
+  gap: 8px;
+}
+.way-title .iconbtn {
+  width: 37px;
+  height: 37px;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.way-reading {
+  min-height: 218px;
+  padding: 24px 0 29px;
+}
+.way-reading h3 {
+  font: 600 clamp(23px, 1.83vw, 30px)/1.55 var(--serif);
+  text-wrap: balance;
+  letter-spacing: 0.02em;
+}
+.way-reading p {
+  font-size: 16px;
+  line-height: 1.95;
+  color: #365051;
+  margin-top: 13px;
+}
+.way-source {
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+.way-source img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: white;
+  transition: box-shadow 0.3s;
+}
+.way-source span {
+  gap: 11px;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-top: 13px;
+  color: var(--gray);
+}
+.way-source em {
+  font: 13px var(--mono);
+  color: var(--red);
+  flex: none;
+}
+.way-source span svg {
+  margin-left: auto;
+}
+.way-source:hover img {
+  box-shadow: 0 8px 20px #132c330f;
+}
+.way-source:hover span {
+  color: var(--red);
+}
+.way-links {
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.way-links .way-enter {
+  font-size: 14px;
+  color: var(--red);
+  gap: 8px;
+}
+.way-links .way-enter:hover {
+  color: var(--ink);
+}
+.way-links .minor {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+.way-links .minor[aria-pressed='true'] {
+  color: var(--red);
+  border-color: currentColor;
+  background: none;
+}
+.way-links .minor[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.atlas-foot {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 26px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.atlas-foot span {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.75;
+}
+@media (max-height: 800px) and (min-width: 996px) {
+  dialog.atlas[open] {
+    --h: 76px;
+  }
+  .atlas-body {
+    padding-block: 24px;
+  }
+  .atlas-head h1 {
+    font-size: 24px;
+  }
+  .inquiries button {
+    min-height: 50px;
+    padding-block: 10px;
+  }
+  .atlas-list p {
+    margin: 12px 0 19px;
+  }
+  .way-reading {
+    min-height: 184px;
+    padding: 17px 0 19px;
+  }
+  .way-reading p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .atlas-body .way-links {
+    margin-top: 19px;
+    padding-top: 15px;
+  }
+  .ring-wrap {
+    width: min(100%, 65vh);
+  }
+}
+@media (max-width: 1280px) {
+  .atlas-body {
+    grid-template-columns: minmax(227px, 1fr) minmax(340px, 1.7fr) minmax(241px, 1fr);
+    column-gap: 3vw;
+    padding-inline: 0;
+  }
+  .inquiries button {
+    gap: 11px;
+    min-height: 56px;
+  }
+  .inquiries button b,
+  .way-reading p {
+    font-size: 15px;
+  }
+  .arc-label span {
+    display: none;
+  }
+  .arc-label {
+    padding: 3px 2px;
+  }
+  .way-links {
+    gap: 8px;
+  }
+  .way-links .way-enter,
+  .way-source span {
+    font-size: 13px;
+  }
+  .trail-pages button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1090px) {
+  .inquiries button b {
+    font-size: 14px;
+  }
+  .way-reading h3 {
+    font-size: 22px;
+  }
+  .atlas-list h2 {
+    font-size: 23px;
+  }
+  .atlas-list .flexwrap {
+    gap: 7px;
+  }
+  .way-reading p {
+    font-size: 14px;
+  }
+  .trail-pages button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 995px) {
+  dialog.atlas[open] {
+    --h: 72px;
+  }
+  .atlas-head h1 {
+    font-size: 23px;
+  }
+  .atlas-head small {
+    font-size: 11px;
+  }
+  .atlas-body {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 31px 34px;
+    padding: 31px 0;
+    align-items: start;
+  }
+  .atlas-list {
+    grid-column: 1/-1;
+  }
+  .atlas-list h2 {
+    font-size: 26px;
+  }
+  .atlas-list p {
+    margin: 11px 0 16px;
+  }
+  .inquiries {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .inquiries button {
+    min-height: 42px;
+    gap: 9px;
+    padding-block: 11px;
+  }
+  .inquiries button b {
+    font-size: 14px;
+  }
+  .atlas-visual {
+    align-self: center;
+  }
+  .atlas-list .flexwrap {
+    margin-top: 17px;
+  }
+  .atlas-list .tag {
+    font-size: 13px;
+  }
+  .way-reading {
+    padding: 20px 0;
+    min-height: 0;
+  }
+  .way-reading p {
+    margin-top: 9px;
+  }
+  .arc-label {
+    font-size: 13px;
+  }
+  .trail-pages button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+  .atlas-track {
+    gap: 12px;
+    margin-top: 15px;
+  }
+  .way-title,
+  .way-links {
+    padding-block: 12px;
+    margin-top: 0;
+  }
+  .way-links {
+    margin-top: 17px;
+  }
+  .way-source span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 735px) {
+  dialog.atlas[open] {
+    --h: 62px;
+  }
+  .atlas-body {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 520px;
+  }
+  .atlas-head small {
+    display: none;
+  }
+  .atlas-head > div {
+    gap: 21px;
+  }
+  .atlas-head h1 {
+    font-size: 22px;
+  }
+  .atlas-head .iconbtn {
+    width: 35px;
+    height: 35px;
+  }
+  .inquiries {
+    display: block;
+  }
+  .inquiries button {
+    min-height: 47px;
+    gap: 17px;
+  }
+  .inquiries button b {
+    font-size: 15px;
+  }
+  .atlas-list h2 {
+    font-size: 23px;
+  }
+  .atlas-list .flexwrap {
+    margin-bottom: 6px;
+  }
+  .atlas-body .ring-wrap {
+    width: min(96%, 51vh);
+  }
+  .arc-label {
+    font-size: 12px;
+  }
+  .atlas-track {
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .atlas-track small {
+    font-size: 11px;
+  }
+  .trail-pages {
+    gap: 2px;
+  }
+  .trail-pages button {
+    padding: 6px 0;
+    font-size: clamp(10px, 2.9vw, 13px);
+  }
+  .way-title {
+    padding-top: 1px;
+  }
+  .way-reading h3 {
+    font-size: 22px;
+  }
+  .way-reading p {
+    font-size: 15px;
+  }
+  .way-reading {
+    padding: 14px 0 19px;
+  }
+  .way-source span {
+    font-size: 14px;
+  }
+  .way-links {
+    padding-block: 18px 0;
+  }
+  .way-links .way-enter {
+    font-size: 14px;
+  }
+  .atlas-foot {
+    gap: 10px;
+  }
+  .atlas-foot span {
+    font-size: 12px;
+  }
+  .inquiries button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 390px) {
+  .atlas-entry small {
+    font-size: 12px;
+  }
+  .atlas-entry {
+    gap: 8px;
+  }
+  .shelf .sheet-top .map-link {
+    font-size: 13px;
+  }
+  .trail-pages button {
+    font-size: 10px;
+  }
+  .way-title .iconbtn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.atlas-diagram .atlas-num.white {
+  fill: var(--paper);
+}
+.atlas-diagram g[data-do]:hover text {
+  fill: #ad3c25;
+}
+.atlas-diagram g[data-do]:hover circle {
+  fill: #fff6d9;
+  stroke: #ad3c25;
+}
+@media (max-width: 735px) {
+  .atlas-diagram .tiny {
+    display: none;
+  }
+  .atlas-diagram g[data-do] text {
+    font-size: 17px;
+  }
+}

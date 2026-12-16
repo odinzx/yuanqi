@@ -1,0 +1,49 @@
+{
+  "name": "yuanqi-reading",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "site": "node build.mjs && node album/make.mjs && node design/make.mjs && node site/build.mjs",
+    "site:serve": "node site/server.mjs",
+    "site:check": "node site/check.mjs && node site/layout.mjs",
+    "site:preview": "node site/preview.mjs",
+    "dev": "node build.mjs --fast",
+    "test": "node qa/math.mjs && node qa/replay.mjs && node qa/links.mjs && node qa/edition.mjs && node qa/ink.mjs && node qa/overprint.mjs && node qa/slips.mjs && node qa/loom.mjs && node qa/shift.mjs && node qa/alarm.mjs && node qa/dates.mjs && node qa/string.mjs && node qa/rack.mjs && node qa/gates.mjs && node qa/reprise.mjs",
+    "check": "node qa/build-check.mjs",
+    "test:browser": "node qa/browser.mjs",
+    "film:render": "node film/reader.mjs",
+    "paper:shift": "node paper/press.mjs",
+    "paper": "node paper/publish.mjs",
+    "letters": "node studio/editions.mjs",
+    "samples": "node studio/cards.mjs",
+    "journal": "node design/make.mjs",
+    "journal:pdf": "node design/publish.mjs",
+    "test:journal": "node qa/studio.mjs && node qa/journal-grid.mjs",
+    "test:shift": "node qa/handover.mjs",
+    "test:signal": "node qa/retire.mjs",
+    "test:telephone": "node qa/telephone.mjs",
+    "test:dates": "node qa/timeline.mjs",
+    "test:recorder": "node qa/fork.mjs",
+    "test:audio": "node qa/audio.mjs",
+    "test:fifth": "node qa/rack.mjs && node qa/annunciator.mjs",
+    "programme": "node album/make.mjs",
+    "test:programme": "node qa/album.mjs && node qa/cinema.mjs && node qa/tickets.mjs && node qa/theater-grid.mjs",
+    "test:screening": "node qa/screening.mjs",
+    "test:bundle": "node qa/build-check.mjs && node qa/album.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "d3-delaunay": "6.0.6",
+    "d3-shape": "3.2.1",
+    "esbuild": "0.28.2",
+    "lucide": "1.91.0",
+    "simplex-noise": "4.0.3",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,183 @@
+.relay {
+  color: var(--paper);
+  background: #153239;
+  position: relative;
+  padding: 26px 7% 20px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.relay:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  background-image: var(--grain);
+}
+.relay .figure-label,
+.relay .figure-label small {
+  color: #c2d1c8;
+}
+.relay .artbox {
+  margin-block: 2px 0;
+}
+.relay .artbtn {
+  width: 14%;
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--paper);
+  background: #153239;
+  border-color: #e3dfc8b0;
+  box-shadow: none;
+  font-size: clamp(14px, 1.25vw, 22px);
+  font-weight: 550;
+}
+.relay .artbtn[aria-pressed='true'],
+.relay .artbtn:hover {
+  background: #edb389;
+  color: #152e35;
+  border-color: #edb389;
+}
+#relay .result {
+  margin-top: 24px;
+  min-height: 103px;
+}
+.next-demand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 11px;
+  gap: 12px;
+}
+.next-demand span {
+  font:
+    13px var(--mono),
+    var(--sans);
+  color: var(--muted);
+}
+.task-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.task-tabs button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  color: var(--gray);
+  gap: 7px;
+  border-bottom: 2px solid transparent;
+  font: 15px var(--mono);
+}
+.task-tabs button svg {
+  color: var(--accent);
+}
+.task-tabs button:hover,
+.task-tabs button[aria-pressed='true'] {
+  color: var(--red);
+  border-color: var(--red);
+}
+.mission {
+  margin-top: 22px;
+  min-height: 140px;
+}
+.mission h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.ch5 .mission p {
+  margin-top: 9px;
+  font-size: 16px;
+  line-height: 1.86;
+  margin-bottom: 14px;
+}
+.veto {
+  margin: 32px 0 14px;
+  background: var(--light);
+  padding: 28px;
+}
+.veto .figure-label {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.veto p {
+  font: 500 18px/1.76 var(--serif);
+  margin: 10px 0 14px;
+}
+.veto .advice p {
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.veto .advice p:first-child {
+  color: var(--red);
+  padding-left: 17px;
+  border-left: 2px solid;
+  margin-top: 18px;
+}
+.veto .alink {
+  margin-top: 17px;
+}
+.situations > .switcher {
+  margin: 25px 0;
+}
+.situations > .refs {
+  margin-top: 18px;
+}
+@media (max-height: 780px) and (min-width: 801px) {
+  .relay {
+    padding: 17px 5% 13px;
+  }
+  .relay .artbox {
+    max-width: 71vh;
+    margin: auto;
+  }
+  .mission {
+    min-height: 125px;
+  }
+  #relay .result {
+    margin-top: 14px;
+    min-height: 82px;
+  }
+}
+@media (max-width: 800px) {
+  .relay {
+    padding: 19px 5% 14px;
+  }
+  .relay .artbox {
+    max-width: 500px;
+    margin: auto;
+  }
+  #relay .result {
+    margin-top: 17px;
+    min-height: auto;
+  }
+  .ch5 .intro > p {
+    font-size: 15px;
+    margin-block: 12px;
+  }
+  .mission {
+    margin-top: 12px;
+    min-height: auto;
+  }
+  .ch5 .mission p {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .mission h2 {
+    font-size: 19px;
+  }
+  .task-tabs button {
+    padding: 10px 0 8px;
+  }
+  .veto {
+    padding: 20px 17px;
+  }
+  .veto p {
+    font-size: 17px;
+  }
+  .next-demand span {
+    font-size: 12px;
+  }
+}

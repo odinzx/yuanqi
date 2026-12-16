@@ -1,0 +1,348 @@
+.proof {
+  padding: clamp(26px, 3vw, 49px);
+  position: relative;
+  border: 1px solid #2e4c4b47;
+  background: #fffdf766;
+  margin: 0 auto 32px;
+  box-shadow:
+    5px 6px 0 -1px var(--paper),
+    5px 6px 0 #344b463b,
+    10px 12px 0 -1px var(--paper),
+    10px 12px 0 #344b462b;
+  transform: rotate(-0.6deg);
+}
+.proof-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 65px;
+  position: relative;
+  margin-bottom: 24px;
+}
+.proof-head .code {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.proof-head > span:nth-child(2) {
+  font: 600 24px/1.45 var(--serif);
+}
+.seal {
+  height: 83px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  transform: rotate(14deg);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font: 620 19px var(--serif);
+  color: var(--red);
+  position: relative;
+}
+.seal:before,
+.seal:after {
+  content: '';
+  border: 1px solid currentColor;
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.seal:after {
+  border-style: dashed;
+  inset: 9px;
+  opacity: 0.35;
+}
+.seal.good {
+  color: #226655;
+}
+.test-grid > div {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr 1.3fr 0.7fr;
+  align-items: center;
+  line-height: 1.5;
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+  gap: 8px;
+  font-size: 16px;
+}
+.test-grid .test-head {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--ink);
+  padding: 12px 0;
+}
+.test-grid.compact > div {
+  grid-template-columns: 1fr 1.4fr 1fr;
+}
+.test-grid small {
+  font-size: 12px;
+  color: var(--gray);
+  margin-left: 10px;
+}
+.test-grid i {
+  font-size: 13px;
+  vertical-align: middle;
+  font-style: normal;
+  margin-left: 4px;
+}
+.test-grid .waiting,
+.test-grid .ok,
+.positive {
+  color: var(--accent);
+}
+.test-grid .bad,
+.loss {
+  color: var(--red);
+}
+.proof-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--gray);
+  border-top: 1px solid var(--ink);
+  padding-top: 20px;
+}
+.proof-count strong {
+  font: 500 42px/1 var(--roman);
+  color: var(--ink);
+}
+.proof-count i {
+  color: var(--gray);
+  font: 15px var(--mono);
+}
+.token-calc {
+  background-color: var(--light);
+  padding: clamp(21px, 2.6vw, 41px);
+  margin: 30px 0 17px;
+}
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 21px;
+}
+.numbers span {
+  display: grid;
+  gap: 5px;
+}
+.numbers small {
+  font-size: 13px;
+  color: var(--gray);
+}
+.numbers b {
+  font:
+    500 clamp(29px, 2.5vw, 42px)/1.2 var(--roman),
+    var(--serif);
+}
+.numbers i {
+  font: 14px/1.1 var(--sans);
+}
+.ruler,
+.ruler > div,
+.cost-key,
+.cost-key span {
+  display: flex;
+  align-items: center;
+}
+.ruler {
+  font-size: 13px;
+  gap: 18px;
+  color: var(--gray);
+}
+.ruler > div {
+  flex: 1;
+}
+.ruler i,
+.cost-key i {
+  background: var(--red);
+  height: 12px;
+  display: block;
+}
+.ruler i:nth-child(2),
+.cost-key span:nth-child(2) i {
+  background: #947350;
+}
+.ruler i:nth-child(3),
+.cost-key span:nth-child(3) i {
+  background: #536177;
+}
+.ruler i:nth-child(4),
+.cost-key span:nth-child(4) i {
+  background: #8b9890;
+}
+.cost-key {
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  font-size: 12px;
+  margin: 10px 0 16px;
+  color: var(--gray);
+}
+.cost-key span {
+  gap: 5px;
+}
+.cost-key i {
+  width: 8px;
+  height: 8px;
+}
+.cost-ranges,
+.range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.cost-ranges .flexwrap {
+  justify-content: flex-end;
+}
+@media (max-height: 765px) and (min-width: 801px) {
+  .proof {
+    padding: 23px 32px 26px;
+  }
+  .proof-head {
+    margin-bottom: 14px;
+    height: 56px;
+  }
+  .seal {
+    height: 63px;
+    font-size: 16px;
+  }
+  .test-grid > div {
+    padding: 14px 0;
+  }
+  .proof-count {
+    padding-top: 14px;
+  }
+}
+@media (max-width: 1050px) {
+  .test-grid small {
+    margin: 4px 0 0;
+    display: block;
+  }
+  .test-grid i {
+    display: none;
+  }
+  .proof-head .code {
+    font-size: 12px;
+  }
+  .seal {
+    height: 68px;
+    font-size: 16px;
+  }
+  .proof-head > span:nth-child(2) {
+    font-size: 20px;
+  }
+  .proof {
+    margin-inline: 0 11px;
+  }
+}
+@media (max-width: 650px) {
+  .ch3 .intro h1,
+  .ch5 .intro h1,
+  .ch7 .intro h1,
+  .ch8 .intro h1 {
+    font-size: min(7.55vw, 40px);
+    letter-spacing: 0;
+  }
+  .ch3 .choices button {
+    padding: 10px 0;
+  }
+  .ch3 .choices button b {
+    font-size: 14px;
+  }
+  .ch3 .choices button small {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .proof {
+    padding: 19px;
+    margin-bottom: 25px;
+  }
+  .proof-head {
+    margin-bottom: 12px;
+    height: 45px;
+    gap: 10px;
+  }
+  .seal {
+    height: 51px;
+    font-size: 13px;
+  }
+  .seal:after {
+    inset: 6px;
+  }
+  .seal:before {
+    inset: 3px;
+  }
+  .proof-head > span:nth-child(2) {
+    font-size: 17px;
+  }
+  .proof-head .code {
+    font-size: 10px;
+  }
+  .test-grid > div {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 9px 0;
+    gap: 5px;
+    grid-template-columns: 1.1fr 0.95fr 1.12fr 0.6fr;
+  }
+  .test-grid .test-head {
+    font-size: 12px;
+    padding: 9px 0;
+  }
+  .test-grid small {
+    margin-top: 2px;
+    font-size: 10px;
+  }
+  .proof-count {
+    font-size: 13px;
+    padding-top: 10px;
+  }
+  .proof-count strong {
+    font-size: 31px;
+  }
+  .numbers {
+    gap: 7px;
+  }
+  .numbers b {
+    font-size: 26px;
+  }
+  .numbers i {
+    font-size: 11px;
+  }
+  .numbers small {
+    font-size: 11px;
+  }
+  .cost-ranges,
+  .range-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cost-key {
+    gap: 5px 13px;
+  }
+  .cost-ranges .flexwrap {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 360px) {
+  .proof-head .code {
+    display: none;
+  }
+  .proof {
+    padding: 16px;
+  }
+  .numbers {
+    gap: 12px;
+  }
+  .test-grid > div {
+    font-size: 13px;
+  }
+  .numbers small {
+    font-size: 11px;
+  }
+}

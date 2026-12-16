@@ -1,0 +1,753 @@
+.watch-close,
+.return-pass,
+.return-pass a,
+.return-pass button,
+.ticket-top,
+.ticket-top span,
+.st-delay,
+.print-this,
+.stub-bottom,
+.code-body,
+.after-steps,
+.my-call,
+.manual-ticket,
+.manual-ticket button,
+.pass-review strong,
+#ticketDesk a,
+.spare div,
+.spare button {
+  display: flex;
+  align-items: center;
+}
+.watch-close {
+  justify-self: end;
+  gap: clamp(19px, 2vw, 39px);
+}
+#stubNow {
+  font-size: clamp(15px, 1.07vw, 20px);
+  color: var(--warm);
+  letter-spacing: 0.133em;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 44px;
+}
+#stubNow::before {
+  content: '';
+  width: 20px;
+  height: 13px;
+  border: 1.5px solid var(--warm);
+  background: linear-gradient(to right, transparent 68%, var(--warm) 68%, var(--warm) 73%, transparent 73%);
+  transform: rotate(-12deg);
+}
+#stubNow:hover,
+.lastword .tear {
+  color: var(--warm);
+}
+#stubNow:hover {
+  color: #fff;
+}
+.return-pass {
+  border-top: 1px solid #b4ad9b;
+  padding: 2.6em 0;
+  justify-content: space-between;
+  gap: 22px;
+}
+.return-pass h3 {
+  font: 526 clamp(24px, 2.1vw, 36px)/1.7 var(--serif);
+  letter-spacing: 0.067em;
+}
+.return-pass p {
+  color: var(--soft);
+  font-size: clamp(15px, 1.11vw, 19px);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+}
+.return-pass a,
+.return-pass button,
+.spare button {
+  font-size: clamp(16px, 1.2vw, 19px);
+  gap: 14px;
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+  color: #822f1d;
+  min-height: 46px;
+}
+.return-pass a:hover,
+.return-pass button:hover,
+.spare button:hover,
+.pass-review a:hover,
+#ticketDesk a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+#ticketDesk {
+  --wide: min(94vw, 1312px);
+  border: 1px solid #b7a687;
+  background: #f6f1e3;
+  color: var(--ink);
+  width: var(--wide);
+  max-width: none;
+  max-height: none;
+  height: min(94dvh, 966px);
+  padding: 0;
+  box-shadow: 0 25px 88px #020c0de6;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+#ticketDesk[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+#ticketDesk::backdrop {
+  background: #020e11e5;
+  backdrop-filter: blur(6px);
+}
+#ticketDesk :focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+#ticketDesk :is(h3, .reply-stamp):focus-visible {
+  outline: none;
+}
+.ticket-top {
+  padding: 10px 3.6%;
+  justify-content: space-between;
+  gap: 16px;
+  background: #102a2c;
+  color: #faebcd;
+  min-height: 70px;
+  letter-spacing: 0.094em;
+}
+.ticket-top span {
+  gap: 20px;
+}
+.ticket-top b svg {
+  width: 42px;
+  height: auto;
+  color: var(--warm);
+}
+.ticket-top strong {
+  font: 493 20px var(--serif);
+}
+.ticket-top i {
+  border-left: 1px solid #dfd7b88c;
+  color: var(--warm);
+  font: 421 15px/1.14 var(--text);
+  padding-left: 20px;
+}
+#leave-tickets {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  margin-right: -9px;
+}
+#leave-tickets svg {
+  width: 27px;
+  height: 27px;
+}
+#ticketBody {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+#secondAct {
+  display: grid;
+  grid-template-columns: minmax(322px, 0.83fr) 1.17fr;
+  min-height: 100%;
+  grid-template-rows: 1fr auto;
+}
+.slip-holder {
+  position: relative;
+  grid-row: 1 / 3;
+  background:
+    repeating-linear-gradient(57deg, #fffef305 0px, #05181609 1px, #10333007 2px),
+    radial-gradient(ellipse at 72% 82%, #b49360a1, transparent 46%),
+    linear-gradient(132deg, #3e665f, #0a3233 51%, #0b2829);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 0;
+  padding: 40px 10%;
+}
+.slip-holder:before {
+  content: '';
+  inset: 0;
+  position: absolute;
+  background: linear-gradient(115deg, #fff7db16, #fff7db05 27%, transparent 35%, #0001 80%);
+  pointer-events: none;
+}
+#ticketArt {
+  transform: rotate(-3.5deg);
+  display: block;
+  max-width: 100%;
+  width: clamp(291px, calc((94dvh - 160px) * 0.6), 462px);
+  aspect-ratio: 3/5;
+  height: auto;
+  filter: drop-shadow(-3px 5px 2px #01091051) drop-shadow(-10px 18px 23px #05090864);
+  cursor: pointer;
+  position: sticky;
+  top: 33px;
+}
+.stamp-desk,
+.stub-bottom {
+  min-width: 0;
+  margin: 0 8%;
+}
+.stamp-desk {
+  display: flex;
+  flex-direction: column;
+  padding: 25px 0 12px;
+}
+#tickets-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #c8c1ac;
+}
+#tickets-nav button {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 57px;
+  letter-spacing: 0.073em;
+  color: var(--soft);
+  font: 500 clamp(16px, 1.224vw, 21px) var(--serif);
+}
+#tickets-nav i {
+  font-size: 1.264em;
+  letter-spacing: 0.036em;
+}
+#tickets-nav [aria-pressed='true'] {
+  color: #a23316;
+}
+#tickets-nav [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+#tickets-nav em {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  align-self: center;
+}
+#tickets-nav em.cut-open {
+  background: currentColor;
+}
+#ticketQuestion {
+  margin: auto 0;
+  padding: 24px 0;
+}
+.st-delay {
+  gap: 28px;
+  letter-spacing: 0.025em;
+  color: #495951;
+  font-size: clamp(14px, 1.034vw, 17px);
+  margin-bottom: clamp(19px, 3.52vh, 37px);
+}
+.st-delay button {
+  padding: 7px 0;
+  letter-spacing: inherit;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.st-delay button:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #f6f1e3;
+}
+.st-delay button[aria-pressed='true'] {
+  font-weight: 545;
+  color: #9a331b;
+}
+.st-delay button[aria-pressed='true']:before {
+  background: currentColor;
+}
+.st-delay span {
+  margin-left: auto;
+}
+.changed {
+  font-size: clamp(15px, 1.116vw, 19px);
+  font-weight: 468;
+  color: #924122;
+  letter-spacing: 0.079em;
+}
+.flip-card h3,
+.pass-review h3,
+#exchange h3 {
+  margin: 10px 0 18px;
+  font: 532 clamp(27px, 2.32vw, 40px)/1.46 var(--serif);
+  letter-spacing: 0.044em;
+  text-wrap: balance;
+}
+.reprise-when,
+.reply-stamp p,
+.my-call,
+.which-side,
+#exchange p,
+.pass-review p:last-of-type {
+  font-size: clamp(16px, 1.19vw, 19px);
+  line-height: 1.96;
+  letter-spacing: 0.026em;
+  color: #233d3d;
+  text-wrap: pretty;
+}
+.my-call {
+  margin: 1.15em 0;
+  border-block: 1px solid var(--edge);
+  padding: 0.57em 0;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.my-call span,
+.my-call small,
+.which-side span {
+  color: var(--soft);
+  font-size: 0.885em;
+}
+.my-call b {
+  font-weight: 510;
+}
+.my-call small {
+  margin-left: auto;
+}
+.redo-offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 27px 0 14px;
+}
+.redo-offers button {
+  font-size: clamp(16px, 1.11vw, 18px);
+  padding: 9px 18px;
+  border: 1px solid #988775;
+  min-height: 49px;
+  letter-spacing: 0.06em;
+}
+.redo-offers button:active,
+.redo-offers button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.quitely {
+  font-size: 15px;
+  color: var(--soft);
+  letter-spacing: 0.05em;
+}
+.which-side {
+  margin: 1.1em 0 0.58em;
+  color: var(--rust);
+}
+.which-side span {
+  margin-right: 0.9em;
+}
+.reply-stamp {
+  border-left: 1.5px solid #a48768;
+  padding-left: 18px;
+}
+.reply-stamp h4,
+.spare h4 {
+  font: 537 clamp(17px, 1.31vw, 22px)/1.6 var(--serif);
+  letter-spacing: 0.063em;
+}
+.reply-stamp p {
+  font-size: clamp(15px, 1.113vw, 18px);
+}
+.reply-stamp strong {
+  font-weight: 506;
+  color: var(--rust);
+}
+.after-steps {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 24px;
+}
+#ticketDesk a,
+.after-steps a {
+  color: #8d341e;
+  font-size: 16px;
+  letter-spacing: 0.042em;
+  gap: 8px;
+  min-height: 43px;
+}
+.ticket-ok,
+#keep-stub,
+.manual-ticket button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  gap: 13px;
+  padding: 11px clamp(16px, 1.63vw, 27px);
+  color: #fffaed;
+  background: #a92f15;
+  font-weight: 496;
+  letter-spacing: 0.087em;
+  font-size: clamp(16px, 1.113vw, 18px);
+}
+.ticket-ok:hover,
+.manual-ticket button:hover {
+  background: #822916;
+}
+.stub-bottom {
+  border-top: 1px solid #c8c0ac;
+  padding: 24px 0 34px;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+.print-this {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.print-this div {
+  flex: 1;
+  line-height: 1.67;
+  font-size: 14px;
+  color: #445556;
+  letter-spacing: 0.03em;
+}
+#ticketDesk #save-pass {
+  display: inline;
+  font-size: 14px;
+  margin-right: 9px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#keep-stub {
+  background: var(--ink);
+  white-space: nowrap;
+}
+#keep-stub:hover {
+  background: #005357;
+}
+#keep-stub:disabled {
+  opacity: 0.62;
+}
+.code-body {
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 15px;
+  letter-spacing: 0.041em;
+}
+.code-body b {
+  font:
+    400 clamp(15px, 1.174vw, 17px) Plex,
+    monospace;
+  letter-spacing: 0.05em;
+  margin-left: 11px;
+  user-select: all;
+}
+.code-body output {
+  color: var(--rust);
+  font-size: 1.066em;
+  margin-left: 7px;
+  font-weight: 529;
+}
+.pass-review button {
+  width: 100%;
+  text-align: left;
+  display: block;
+  font-size: clamp(15px, 1.102vw, 17.5px);
+  color: var(--soft);
+  letter-spacing: 0.034em;
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+}
+.pass-review strong {
+  gap: 13px;
+  flex-wrap: wrap;
+  font-size: 1.12em;
+  line-height: 1.8;
+  font-weight: 525;
+  color: var(--ink);
+}
+.pass-review button:hover strong {
+  color: var(--rust);
+}
+.pass-review a {
+  margin-top: 12px;
+}
+#ticketDesk:has(#secondAct[hidden]) {
+  width: min(750px, 94vw);
+  height: fit-content;
+  max-height: 94dvh;
+}
+#exchange {
+  padding: clamp(34px, 5vh, 60px) 9%;
+  min-width: 0;
+}
+#exchange h3 {
+  font-size: clamp(36px, 3.061vw, 53px);
+}
+#choose-file {
+  margin: 18px 0 27px;
+}
+#exchange label {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+.manual-ticket {
+  margin-top: 12px;
+  gap: 16px;
+}
+.manual-ticket input {
+  font:
+    400 18px Plex,
+    monospace;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 55px;
+  background: #fffdf5;
+  border: 1px solid #9a9d8c;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  letter-spacing: 0.069em;
+}
+#exchange .pass-note {
+  font-size: 15px;
+  color: var(--soft);
+}
+#ticket-msg {
+  color: #a83820;
+  min-height: 24px;
+}
+.spare {
+  border-top: 1px solid var(--edge);
+  margin-top: 27px;
+  padding-top: 24px;
+}
+.spare div {
+  gap: 31px;
+  margin-top: 9px;
+}
+@media (max-width: 1050px) {
+  .stamp-desk,
+  .stub-bottom {
+    margin: 0 6.5%;
+  }
+  .st-delay {
+    gap: 18px;
+  }
+  .st-delay span {
+    font-size: 13px;
+  }
+  #tickets-nav button {
+    gap: 5px;
+  }
+}
+@media (max-width: 870px) {
+  #ticketDesk[open],
+  #ticketDesk[open]:has(#secondAct[hidden]) {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: none;
+  }
+  #secondAct {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .slip-holder {
+    order: 3;
+    padding: 43px 0 52px;
+  }
+  #ticketArt {
+    width: min(74vw, 411px);
+    transform: rotate(-3deg);
+    position: relative;
+    top: 0;
+  }
+  .stamp-desk,
+  .stub-bottom {
+    width: min(87%, 620px);
+    margin-inline: auto;
+  }
+  .stamp-desk {
+    padding-top: 12px;
+  }
+  #ticketQuestion {
+    padding: 18px 0;
+  }
+  .st-delay {
+    margin-bottom: 14px;
+  }
+  .pass-review button {
+    padding-block: 14px;
+  }
+  .ticket-top {
+    min-height: 60px;
+    padding: 6px 5.5%;
+  }
+  .ticket-top span {
+    gap: 13px;
+  }
+  .ticket-top strong {
+    font-size: 18px;
+  }
+  .ticket-top i {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .return-pass {
+    padding-block: 27px;
+    gap: 5px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .stub-bottom {
+    padding: 21px 0 30px;
+  }
+  #exchange {
+    max-width: 698px;
+    margin: auto;
+  }
+}
+@media (max-width: 648px) {
+  .watch-close {
+    margin-left: auto;
+  }
+  .lastword > div {
+    gap: 16px;
+  }
+  .lastword button {
+    letter-spacing: 0.027em;
+  }
+  #stubNow {
+    font-size: 14px;
+  }
+  .code-body {
+    font-size: 14px;
+  }
+  .manual-ticket {
+    gap: 9px;
+  }
+  .manual-ticket input {
+    font-size: 16px;
+    letter-spacing: 0.039em;
+    padding-inline: 8px;
+  }
+  #exchange {
+    padding: 32px 6%;
+  }
+  .manual-ticket button {
+    padding: 8px 15px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .redo-offers button {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+  .my-call small {
+    margin-left: 0;
+  }
+  .print-this {
+    gap: 14px;
+  }
+  .print-this div {
+    min-width: 120px;
+  }
+  .ticket-top b svg {
+    width: 31px;
+  }
+  .st-delay button {
+    gap: 6px;
+  }
+  #tickets-nav button {
+    font-size: 15px;
+    letter-spacing: 0.043em;
+  }
+  #tickets-nav i {
+    font-size: 1.17em;
+  }
+}
+@media (max-width: 410px) {
+  .st-delay span,
+  #tickets-nav em {
+    display: none;
+  }
+  #tickets-nav button {
+    gap: 6px;
+  }
+  .st-delay {
+    gap: 27px;
+  }
+  #ticketDesk .code-body b {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .lastword {
+    padding: 10px;
+  }
+  .lastword > div {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .spare div {
+    gap: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .lastword h3 {
+    font-size: 21px;
+  }
+  .lastword > div {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .lastword a {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+  .lastword button {
+    font-size: 13px;
+  }
+  .code-body span:nth-child(2) {
+    display: none;
+  }
+  #ticketDesk .code-body b {
+    font-size: 15px;
+  }
+  .ticket-top span {
+    gap: 9px;
+  }
+  .ticket-top b {
+    display: none;
+  }
+  #tickets-nav button {
+    font-size: 14px;
+  }
+  .manual-ticket input {
+    font-size: 14px;
+  }
+  .spare button {
+    gap: 6px;
+    font-size: 15px;
+  }
+  .print-this div {
+    min-width: 100%;
+  }
+}

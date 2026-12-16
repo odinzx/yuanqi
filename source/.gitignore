@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tmp/
+.venv/
+qa/output/
+assets/font/*.ttf
+assets/font/font.hash
+film/*.mp4
+film/*.wav
+film/all.jpg
+film/probe.json
+film/frames/
+source.pdf
+.DS_Store
+__pycache__/
