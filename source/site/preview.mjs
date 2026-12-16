@@ -11,7 +11,7 @@ const latin = paste(
   'font/woff2'
 )
 const stamp = imprint(
-  paste('assets/brand/seal.png', 'image/png'),
+  paste('assets/brand/seal.svg', 'image/svg+xml'),
   paste('assets/brand/mini.svg', 'image/svg+xml')
 )
 const title = coverTitle(JSON.parse(read('src/atelier/letters.json')).title)
@@ -51,15 +51,15 @@ ${
 </body></html>`
 const browser = await chromium.launch(process.env.USE_CHROME ? { channel: 'chrome' } : {})
 try {
-  const p = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
-  await p.route(/^https?:/, (r) => r.abort())
   for (const [name, w, h] of [
     ['cover.jpg', 1200, 630],
     ['thumbnail.jpg', 640, 640],
     ['apple-touch-icon.png', 180, 180]
   ]) {
     const icon = w === 180
-    await p.setViewportSize({ width: w, height: h })
+    // Give each size its own compositor surface, particularly the 180 px touch icon.
+    const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })
+    await p.route(/^https?:/, (r) => r.abort())
     await p.setContent(
       icon
         ? `<body style="margin:0;background:#102f32"><img width="180" height="180" src="${paste('site/icon.svg', 'image/svg+xml')}"></body>`
@@ -68,7 +68,9 @@ try {
     await p.evaluate(() =>
       Promise.all([document.fonts.ready, ...Array.from(document.images, (i) => i.decode())])
     )
+    await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))))
     const data = await p.screenshot({ path: 'site/' + name, ...(icon ? {} : { quality: 93 }) })
+    await p.close()
     console.log(name, w, h, data.length)
   }
 } finally {

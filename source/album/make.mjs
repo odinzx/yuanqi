@@ -58,7 +58,7 @@ const html = f('album/main.html')
   .replace(/\[\[(\w+)\]\]/g, (_, k) => icon(k))
   .replace('<!-- IMPRINT -->', () =>
     imprint(
-      'data:image/png;base64,' + data('assets/brand/seal.png'),
+      'data:image/svg+xml;base64,' + data('assets/brand/seal.svg'),
       'data:image/svg+xml;base64,' + data('assets/brand/miniN.svg')
     )
   )

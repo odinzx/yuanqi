@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { strict as assert } from 'node:assert'
 import { readFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { resolve, join } from 'node:path'
@@ -79,7 +80,24 @@ async function signature() {
     )
   )
   assert.equal(assets.length, 2)
-  assert(assets.every((n) => n > 350))
+  assert.deepEqual(assets, [1000, 2048])
+  const stamp = line.locator('button.maker-stamp')
+  const metrics = await stamp.evaluate((e) => {
+    const r = e.getBoundingClientRect()
+    const name = e.parentNode.querySelector('.maker-name')
+    return [
+      getComputedStyle(e).transform,
+      r.width,
+      r.height,
+      name.getBoundingClientRect().width / parseFloat(getComputedStyle(name).fontSize)
+    ]
+  })
+  assert.equal(metrics[0], 'none')
+  assert(Math.abs(metrics[1] - metrics[2]) < 0.05)
+  assert(Math.abs(metrics[3] - 4.42) < 0.01)
+  const before = p.url()
+  await stamp.click()
+  assert.equal(p.url(), before)
   const w = await line.boundingBox()
   assert(w && w.x >= 0 && w.x + w.width <= (await p.viewportSize()).width + 1)
 }
@@ -139,7 +157,10 @@ try {
   await width()
   assert.equal(await p.locator('.press-rubric').getByText('檀林 主讲').count(), 1)
   assert.equal(await q('.screening').getAttribute('href'), 'cinema.html')
-  assert((await q('meta[property="og:image"]').getAttribute('content')) === origin + 'cover.jpg')
+  const coverId = createHash('sha256').update(readFileSync('site/cover.jpg')).digest('hex').slice(0, 12)
+  for (const meta of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    assert.equal(await q(meta).getAttribute('content'), origin + 'cover.jpg?v=' + coverId)
+  }
   assert.equal(requests.filter((p) => /\/pages\/|\/files\/|\.mp4/.test(p)).length, 0)
   await q('.first-proof').evaluate((i) => i.decode())
   await p

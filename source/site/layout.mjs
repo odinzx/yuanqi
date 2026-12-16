@@ -75,7 +75,13 @@ try {
           for (const [i, e] of visible.entries()) {
             const a = e.getBoundingClientRect()
             if (a.left < -0.5 || a.right > innerWidth + 0.5) bad.push(e.className + ' edge')
-            if (e.scrollWidth > e.clientWidth + 2 && !e.matches('.rail'))
+            // The stamp paints a glow and a 44px hit area outside its square.
+            if (e.matches('.maker-stamp')) {
+              const img = e.querySelector('img').getBoundingClientRect()
+              const delta = Math.max(...['x', 'y', 'height', 'width'].map((k) => Math.abs(img[k] - a[k])))
+              if (delta > 0.15 || getComputedStyle(e).transform !== 'none') bad.push(['stamp bounds', delta])
+            }
+            if (e.scrollWidth > e.clientWidth + 2 && !e.matches('.rail,.maker-stamp'))
               bad.push([e.className, 'crop', e.clientWidth, e.scrollWidth])
             for (const peer of visible.slice(i + 1)) {
               const b = peer.getBoundingClientRect()

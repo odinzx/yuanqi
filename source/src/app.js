@@ -1,3 +1,4 @@
+import { enableKarmaSeal } from './seal.js'
 import './notes.js'
 import { mountMailbox } from './leaf/folio.js'
 import { latest } from './leaf/binding.js'
@@ -246,3 +247,6 @@ window.addEventListener('hashchange', render)
 window.addEventListener('scroll', scrolling, { passive: true })
 window.addEventListener('resize', scrolling)
 render()
+
+// One delegated listener also covers newly rendered covers.
+enableKarmaSeal(document)

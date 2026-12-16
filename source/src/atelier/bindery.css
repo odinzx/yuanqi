@@ -75,8 +75,10 @@
   margin-right: 0.17vw;
 }
 .press-rubric span {
+  font-size: 1.09em;
+  font-weight: 570;
   border-left: 1px solid #a2a7978a;
-  color: #53645e;
+  color: #223e3a;
   padding-left: 1.14vw;
   line-height: 1.07;
 }
@@ -649,5 +651,14 @@
 @media (min-width: 373px) and (max-width: 393px) {
   .press-cover .tools:has(.screening) {
     gap: 1.48vw;
+  }
+}
+@media (max-width: 355px) {
+  .press-rubric {
+    gap: 8px;
+    letter-spacing: 0.075em;
+  }
+  .press-rubric span {
+    padding-left: 8px;
   }
 }

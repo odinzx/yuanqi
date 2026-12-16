@@ -65,7 +65,7 @@ const links = (page, { style, script, preload = '' }) => {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${blurb}">
 <meta property="og:url" content="${origin + id}">
-<meta property="og:image" content="${origin}cover.jpg">
+<meta property="og:image" content="${origin}cover.jpg?v=${paths.get('cover.jpg').hash.slice(0, 12)}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -73,7 +73,7 @@ const links = (page, { style, script, preload = '' }) => {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${blurb}">
-<meta name="twitter:image" content="${origin}cover.jpg">
+<meta name="twitter:image" content="${origin}cover.jpg?v=${paths.get('cover.jpg').hash.slice(0, 12)}">
 <link rel="canonical" href="${origin + id}">
 <link rel="image_src" href="${origin}thumbnail.jpg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -111,7 +111,7 @@ const render = cover(null, {
   state: { last: 0, visited: [] },
   site: true,
   proof: photo,
-  seal: file('assets/brand/seal.png'),
+  seal: file('assets/brand/seal.svg'),
   autograph: file('assets/brand/mini.svg'),
   title: coverTitle(JSON.parse(content('src/atelier/letters.json')).title)
 })

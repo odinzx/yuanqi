@@ -1,3 +1,4 @@
+import { enableKarmaSeal } from '../src/seal.js'
 import { icon, get, many, art, clock, directory, z } from './symbols.js'
 import { cord } from './pulse.js'
 import { stories } from '../src/stories.js'
@@ -168,3 +169,6 @@ function changeFromAddress() {
 }
 window.addEventListener('hashchange', changeFromAddress)
 changeFromAddress()
+
+// One delegated listener also covers newly rendered covers.
+enableKarmaSeal(document)
